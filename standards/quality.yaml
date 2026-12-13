@@ -1,0 +1,66 @@
+# Reference only: the agent does not apply these numbers. Enforcement belongs to the future eko.
+contract_id: quality
+contract_version: 0.1.0
+status: consolidated_policy_catalog_pending_executable_schema_and_validation
+language: en
+profiles:
+  dotnet:
+    production_initial_parameters:
+      cyclomatic_complexity_per_method:
+        warning_above: 10
+        error_above: 25
+      crap_score:
+        warning_at_or_above: 10
+        blocking_threshold: pending_calibration
+      new_code_coverage:
+        advisory_target_percent: 80
+        blocking: Approved behavior requirements and risk, not a universal percentage.
+      new_code_duplication:
+        warning_above_percent: 3
+        blocking: Confirmed inappropriate duplication; calibrate metric unit.
+      mutation_score:
+        warning_below_percent: 80
+        blocking: Relevant surviving mutants in critical behavior.
+    tests: No production CRAP, test-of-tests coverage or arbitrary file-size thresholds;
+      preserve reliability and traceability.
+  react:
+    baseline_policy: Universal non-degradation and integrity policies apply.
+    production_initial_parameters:
+      cyclomatic_complexity_per_function:
+        warning_above: 10
+        error_above: 20
+        reference: ESLint default complexity threshold of 20; warning level aligned
+          with approved .NET policy as a delegated starting point.
+      new_code_coverage:
+        advisory_target_percent: 80
+        blocking: Approved behavior requirements and risk, not a universal percentage.
+      new_code_duplication:
+        warning_above_percent: 3
+        blocking: Confirmed inappropriate duplication of business rules; calibrate
+          metric unit.
+      mutation_score:
+        warning_below_percent: 80
+        blocking: Relevant surviving mutants in critical behavior.
+      crap_score:
+        status: conditional_pending_compatible_measurement
+        warning_at_or_above: 10
+        blocking_threshold: pending_calibration
+    absolute_gates:
+    - No new structural or import-boundary violation, cycle or unauthorized protected
+      change.
+    - No type-check, production build or mandatory test failure.
+    - No confirmed duplicated authoritative business rule or confirmed critical security
+      defect.
+    - Mandatory unavailable checks cannot pass.
+    accessibility:
+      target: WCAG 2.2 AA where applicable.
+      automation: Automated accessibility checks plus keyboard and focus review of
+        affected critical flows; automation alone cannot prove conformance.
+      blocking: Confirmed relevant accessibility defects violating approved acceptance
+        criteria; unresolved mandatory checks block completion.
+    tests: No production CRAP or file-size thresholds applied to test code; preserve
+      reliability, efficiency and traceability.
+    calibration: All thresholds are initial policy, not proof of quality; protect
+      and calibrate in real project validation. Do not game metrics.
+universal_policy_reference: 'Normative specification: quality, testing and enforcement
+  sections. No weakening or unauthorized overrides.'

@@ -1,0 +1,251 @@
+# Eukosmia standard. Source: baseline 0.50. Fields about eko enforcement describe future tooling; today the agent checks by reading.
+# Path references below use the baseline layout. In this plugin: universal policy (ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md) = standards/universal.yaml; <id>/contrato-estrutural.yaml = standards/<id>.yaml; quality.yaml = standards/quality.yaml.
+contract_version: 0.1.1
+contract_id: react
+status: delegated_design_pending_operational_validation
+language: en
+scope: React browser applications with TypeScript; default profile for a SPA backed by a separate API.
+governance:
+  universal_policy: ../../ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md
+  preserve_existing_layout: true
+  materialize_only_when_needed: true
+  contract_or_enforcement_change_requires_approval: true
+  dependency_or_version_change_requires_approval: true
+  framework_layout_override_requires_approval: true
+  no_silent_exceptions: true
+profiles:
+  default_spa:
+    language: TypeScript
+    type_checking: strict
+    build_tool: Vite
+    package_manager: npm
+    node_version: Supported LTS compatible with approved tooling; pin at initialization.
+    routing: React Router when multiple routes are needed.
+    rendering: client_side
+  framework_managed:
+    applies_when: SSR, SSG, RSC, SEO or other requirements justify a framework.
+    policy: Preserve framework-owned entrypoints and routing conventions; map application modules to equivalent roles through a separately approved overlay. Do not force SPA paths into framework-owned paths.
+root:
+  universal_directories: [src, tests, docs, ai]
+  universal_files: [AGENTS.md, README.md]
+  universal_auxiliary_policy: Refer to the master specification; do not redefine universal categories.
+  required_spa_files:
+    package.json: Package manifest and scripts.
+    package-lock.json: Reproducible npm dependency resolution; use one lockfile only.
+    tsconfig.json: TypeScript project configuration.
+    vite.config.ts: Build configuration.
+    index.html: Vite HTML entrypoint.
+    eslint.config.js: Flat ESLint configuration; a compatible mjs or ts variant is allowed instead.
+    .editorconfig: Editor conventions.
+    .gitignore: Version control exclusions.
+    .gitattributes: Version control normalization.
+    .node-version: Approved Node runtime version; use equivalent existing project mechanism when appropriate.
+  conditional_spa_files:
+    .env.example: Public configuration template without secrets.
+    .npmrc: Approved package manager settings without credentials.
+    tsconfig.app.json: Separate application compiler configuration.
+    tsconfig.node.json: Separate tool compiler configuration.
+    tsconfig.test.json: Separate test compiler configuration.
+    vitest.config.ts: Test configuration when not integrated in Vite configuration.
+    playwright.config.ts: Browser test configuration.
+    .dependency-cruiser.json: Derived dependency rules, not a competing source of truth.
+    .prettierrc.json: Formatting configuration.
+    .prettierignore: Approved formatting exclusions.
+    knip.json: Unused code analysis configuration.
+    stryker.config.json: Mutation testing configuration.
+    compose.yaml: Approved container orchestration.
+    .dockerignore: Container context exclusions.
+  conditional_directories:
+    public: Unprocessed static public assets only; no secrets, source modules or business logic.
+  generated_directories:
+    node_modules: Installed dependencies, not versioned.
+    dist: Default Vite output; prefer artifacts/build where compatible, never version output.
+  protected: Changes to rules, approved dependencies, versions, exclusions and build enforcement require approval.
+expansion_modes:
+  closed: Only listed categories, named slots or explicitly allowed direct files.
+  hybrid: Fixed categories with defined contextual slots.
+  contextual: Purpose-bound subdivisions by feature, capability, asset or technical responsibility; no new universal categories or junk drawers.
+  framework_controlled: Only approved framework conventions.
+stages:
+  initial:
+    required_layers: [app, pages, shared]
+    optional_layers: [features, entities, widgets]
+    rule: Keep page-specific logic in the owning page; extract only when an independent responsibility or real reuse emerges.
+  expanded:
+    required_layers: [app, pages, shared]
+    optional_layers: [features, entities, widgets]
+    rule: Add feature and entity slices when justified. Widgets are optional reusable composite UI blocks; do not introduce them for every layout or page section.
+source:
+  root_expansion: closed
+  entrypoints:
+    main.tsx: Minimal bootstrap delegating composition to app.
+    vite-env.d.ts: Vite ambient types when needed.
+  layer_imports:
+    app: [pages, widgets, features, entities, shared]
+    pages: [widgets, features, entities, shared]
+    widgets: [features, entities, shared]
+    features: [entities, shared]
+    entities: [shared]
+    shared: []
+  layers:
+    app:
+      purpose: Composition, application lifecycle, routing and global setup. No business implementations.
+      expansion: closed
+      direct_files: [App.tsx, index.ts]
+      categories:
+        providers: Compose global providers and contexts.
+        router: Route definitions, route composition and guards for UX only.
+        layouts: Application-wide layout composition.
+        styles: Global styles and design token application.
+        config: Application-wide configuration and initialization.
+        errors: Global error boundaries and error presentation.
+        model: Truly application-wide client state and lifecycle coordination.
+    pages:
+      purpose: Route-level screens and local orchestration.
+      expansion: hybrid
+      contextual_slot: '<page-name>'
+      segment_catalog: slice_segments
+    widgets:
+      purpose: Reusable composite UI sections combining lower-layer modules.
+      expansion: hybrid
+      contextual_slot: '<widget-name>'
+      segment_catalog: slice_segments
+    features:
+      purpose: User actions and cohesive functional capabilities.
+      expansion: hybrid
+      contextual_slot: '<feature-name>'
+      segment_catalog: slice_segments
+    entities:
+      purpose: Client-side domain representations and reusable entity-specific behavior.
+      expansion: hybrid
+      contextual_slot: '<entity-name>'
+      segment_catalog: slice_segments
+    shared:
+      purpose: Domain-independent foundations; never move business rules here to bypass boundaries.
+      expansion: closed
+      categories:
+        ui: Reusable generic accessible UI primitives and design-system components.
+        api: Transport, request lifecycle, generated transport contracts and common network error handling.
+        lib: Cohesive generic utilities organized by responsibility, not a miscellaneous collection.
+        config: Generic environment and feature flag access without secrets.
+        assets: Imported images, icons, fonts and other source assets.
+        styles: Reusable design tokens and styling foundations.
+        i18n: Localization infrastructure and common resources.
+  slice_segments:
+    expansion: closed
+    direct_files: [index.ts]
+    public_api_required_when_imported_externally: true
+    categories:
+      ui: Components, presentation, local styles and UI-specific hooks.
+      model: State, types, schemas, domain-facing transformations, pure calculations and behavior-specific hooks.
+      api: Slice-owned endpoint access, query definitions and DTO mapping using shared transport.
+      lib: Cohesive slice-local helpers; no competing domain rule implementation.
+      config: Slice-specific configuration and constants.
+      assets: Slice-specific imported assets.
+      i18n: Slice-specific localization resources.
+    segment_descendants: contextual
+  naming:
+    contextual_directories: kebab-case for new projects unless approved project language or framework convention requires an alternative.
+    components: PascalCase.tsx
+    hooks: use-prefixed camelCase.ts or tsx
+    modules: Consistent kebab-case.ts; preserve framework entrypoint names.
+    public_api: index.ts
+  boundaries:
+    - Source imports within the same slice are permitted; imports between distinct slices on the same layer are forbidden, including type-only imports.
+    - App and shared are unsliced; imports within those layers are allowed subject to responsibility and acyclicity.
+    - Cross-slice imports must target a public entrypoint; shared categories expose narrow public entrypoints, not a global barrel.
+    - No production imports from tests or test-only dependencies.
+    - No circular imports, including type-only cycles under this initial policy.
+    - Resolve aliases, reexports, static dynamic imports and type-only imports consistently with TypeScript and build configuration. Unresolved relevant edges cannot silently pass.
+    - UI should not implement transport details; keep slice endpoints and reusable network operations in api.
+    - Backend remains authoritative for persisted business rules, authentication enforcement, authorization, calculations and validation. Client checks improve UX, not security guarantees.
+    - Do not bypass boundaries via reexports, dynamic loading, duplicate rules or relocation to shared.
+  state_policy:
+    - Use local state first; lift ownership to the nearest common owner when required.
+    - Derive values instead of duplicating state; effects synchronize with external systems, not routine derived state.
+    - URL owns shareable navigation and filter state when appropriate.
+    - Keep server state separate from transient client state; prefer approved router data APIs or TanStack Query for complex caching, not parallel competing caches.
+    - Context for appropriate shared concerns; external global state library only for demonstrated need and approval.
+    - Use semantic HTML, keyboard interaction, focus management and accessible loading, empty and error states.
+    - Avoid premature memoization; measure performance before optimization.
+    - Prefer existing approved design system or CSS Modules for local styling; no mandatory UI kit or CSS framework.
+    - No secrets in browser bundles or public configuration; never use untrusted HTML without approved sanitization.
+tests:
+  root_expansion: closed
+  organization: By verification purpose; use contextual paths following the tested feature or component. No executable suite depends on another.
+  categories:
+    unit: Isolated functions, models, transformations and pure behavior.
+    integration: Interactions among components, hooks and controlled network or browser dependencies.
+    functional: User-visible behavior in a controlled application environment.
+    contract: API interoperability against independently approved schemas and fixtures.
+    e2e: Critical user flows across real browser and applicable integrated services.
+    architecture: Contract and module-boundary enforcement.
+    performance: Measured browser performance, resource consumption and load where applicable.
+    support: Shared non-executable fixtures, builders, factories, generators, test data, doubles, assertions, oracles, snapshots, settings and scenarios.
+  file_patterns: ['*.test.ts', '*.test.tsx', '*.spec.ts', '*.spec.tsx']
+  constraints:
+    - Test support can reference production when required; production cannot reference tests. Suites may reference support but not one another.
+    - Keep tests outside src under this SPA profile; preserve framework-required or legacy colocation through approved overlays.
+    - Select tests by purpose and risk; PBT, regressions, smoke, accessibility and mutation are transversal techniques.
+    - Prefer observable behavior, semantic roles and independently derived expected results over implementation detail assertions.
+    - Use controlled network doubles for isolated integration tests; mocks do not replace real contracts or critical integrated flows.
+    - Apply all seven universal testing foundations, independent review and no weakening of guarantees.
+quality_policy:
+  contract_id: quality
+  profile: react
+
+eukosmia:
+  structure: Universal engine reads the contract and scans tracked and untracked paths.
+  selected_tooling:
+    type_check: TypeScript compiler (tsc with noEmit or appropriate project build type-check command)
+    production_build: Vite
+    static_analysis: ESLint with typescript-eslint type-aware recommended configuration and official eslint-plugin-react-hooks
+    formatting: Prettier in check-only mode
+    dependencies: dependency-cruiser with rules derived from this contract
+    duplication: jscpd
+    unused_code: Knip; findings investigated before removal
+    package_audit: npm audit using current approved advisory data; no automatic fix
+    unit_and_integration: Vitest and React Testing Library for UI behavior
+    coverage: Vitest V8 coverage with compatible source maps
+    property_based: fast-check when applicable
+    mutation: StrykerJS with compatible Vitest runner when applicable
+    browser: Playwright for applicable critical flows
+    accessibility: axe-core through Playwright where applicable
+  conditional_tooling:
+    network_doubles: MSW where network mocking is justified.
+    server_state: TanStack Query when router or existing solution is insufficient.
+    crap: Evaluate compatible deterministic complexity and coverage inputs before enabling mandatory CRAP measurement.
+    performance: Lighthouse or targeted browser measurements when requirements justify them.
+    optional_platform: SonarQube only with approved need.
+  modes:
+    fast: Structure, integrity, affected dependency boundaries, selected lint/type/test checks; audit after dependency changes when required.
+    standard: Structure, integrity, dependency graph, type-check, build, static analysis, formatting, duplication, targeted tests and applicable accessibility checks.
+    full: Expanded standard checks, coverage, unused code, package audit, critical browser flows, accessibility, performance and mutation as applicable by risk. Reuse valid evidence.
+  limitations:
+    - No tool installation or package version authorization is implied by selection.
+    - Confirm compatible versions, licensing, supported environments, aliases and generated paths before implementation.
+    - Resolve graph and coverage limitations explicitly; unknown mandatory result is not passed.
+    - Eukosmia is not implemented; this file is a structural policy draft, not yet an executable validated rule schema.
+references:
+  - https://react.dev/learn/thinking-in-react
+  - https://react.dev/learn/build-a-react-app-from-scratch
+  - https://react.dev/learn/choosing-the-state-structure
+  - https://react.dev/learn/you-might-not-need-an-effect
+  - https://react.dev/reference/eslint-plugin-react-hooks
+  - https://github.com/alan2207/bulletproof-react
+  - https://feature-sliced.design/docs/reference
+  - https://vite.dev/guide/features
+  - https://www.typescriptlang.org/tsconfig/strict.html
+  - https://typescript-eslint.io/linting/configs/
+  - https://eslint.org/docs/latest/rules/complexity.html
+  - https://github.com/sverweij/dependency-cruiser
+  - https://knip.dev/
+  - https://testing-library.com/docs/
+  - https://vitest.dev/guide/coverage
+  - https://fast-check.dev/docs/introduction
+  - https://stryker-mutator.io/docs/stryker-js/vitest-runner/
+  - https://playwright.dev/docs/best-practices
+  - https://playwright.dev/docs/accessibility-testing
+  - https://www.w3.org/TR/WCAG22/
+  - https://docs.npmjs.com/cli/commands/npm-ci/
+  - https://docs.npmjs.com/cli/audit.html/

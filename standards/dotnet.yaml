@@ -1,0 +1,1178 @@
+# Eukosmia standard. Source: baseline 0.50. Fields about eko enforcement describe future tooling; today the agent checks by reading.
+# Path references below use the baseline layout. In this plugin: universal policy (ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md) = standards/universal.yaml; <id>/contrato-estrutural.yaml = standards/<id>.yaml; quality.yaml = standards/quality.yaml.
+contract_version: 0.7.1
+contract_id: dotnet
+status: approved_direction_consolidated_catalog_pending_validation
+language: en
+scope: 'Backend .NET: HTTP APIs, modular monoliths, microservices and background execution hosts. UI-native, desktop,
+  mobile and specialized SDK project layouts are not covered.'
+governance:
+  materialize_only_when_needed: true
+  new_project_requires_approval: true
+  contract_change_requires_approval: true
+  validator_change_requires_approval: true
+  dependency_or_version_change_requires_approval: true
+  no_silent_exceptions: true
+  version_changes: Record reason, affected paths and project references, compatibility and migration; obtain approval
+    before applying; update validation together. Never silently migrate existing projects.
+expansion_modes:
+  closed: Only declared child directory categories or explicitly declared contextual slots; direct files must match
+    the parent purpose.
+  hybrid: Declared categories plus specifically authorized contextual scope or slot. No new universal category without
+    approval.
+  contextual: Feature, module, aggregate or provider-specific subdivisions only when needed. Descendants inherit
+    purpose and forbidden content. Do not create competing technical categories or deep trees without reason.
+  framework_controlled: Only SDK/framework-required or conventional contents; no business source files.
+  asset_controlled: Static public assets only; follow approved asset/tool conventions.
+solution_root:
+  applies_to: New backend .NET solutions at every complexity level.
+  required_directories:
+    src: Production source projects.
+    tests: Test projects.
+    docs: Human-facing documentation and product management.
+    ai: AI work environment and technical knowledge.
+  required_directory_exception: Required root categories are established at initialization; optional directories are created only when needed.
+  existing_solutions: Do not migrate an existing layout without explicit approval.
+  universal_root_policy:
+    status: approved_in_master_specification_pending_common_machine_readable_contract
+    source: ../../ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md
+    section: Pastas auxiliares da raiz — decisão universal aprovada
+    instruction: Apply the approved universal auxiliary and conditional directory policy. Do not redefine it in this specialization.
+  root_files:
+    required:
+      solution:
+        one_of: ['<ProjectName>.slnx', '<ProjectName>.sln']
+        purpose: Group solution projects; prefer slnx for compatible new tooling and preserve existing formats.
+      Directory.Build.props: Central shared build properties.
+      Directory.Packages.props: Central NuGet package version management.
+      global.json: SDK version selection policy.
+      .editorconfig: Shared code style and formatting conventions.
+      .gitignore: Version control exclusions.
+      .gitattributes: Version control file normalization.
+    conditional:
+      Directory.Build.targets: Additional build tasks and checks.
+      nuget.config: NuGet source configuration when needed.
+      compose.yaml: Container orchestration when approved and needed.
+      .dockerignore: Container build context exclusions.
+      .env.example: Environment variable template with no secrets.
+    scope: Technology-specific root files for new backend .NET solutions; universal root files follow the universal policy.
+    protection: Changes affecting architectural decisions, dependency or SDK versions, or enforcement mechanisms require explicit approval. Do not weaken checks to complete a task.
+    materialization: Conditional files are created only when needed. Approval of a filename does not authorize a dependency, technology, deployment or Git operation.
+    unlisted_files: New technology-specific root file categories require approval; do not automatically migrate existing solutions.
+stages:
+  initial:
+    required_production_projects:
+    - Api
+    - Domain
+    - Infrastructure
+    logical_application_path: Api/Application
+    direct_project_references:
+      Api:
+      - Domain
+      - Infrastructure
+      Domain: []
+      Infrastructure:
+      - Domain
+    composition_only_references:
+    - Api -> Infrastructure
+    constraint: Infrastructure must not reference Api. If an application-owned port needs an infrastructure implementation
+      and cannot be placed in Domain on its own merits, propose extracting Application.
+  expanded:
+    required_production_projects:
+    - Api
+    - Application
+    - Domain
+    - Infrastructure
+    optional_production_projects:
+    - Shared
+    - Workers
+    direct_project_references:
+      Api:
+      - Application
+      - Infrastructure
+      - Shared
+      Application:
+      - Domain
+      - Shared
+      Domain: []
+      Infrastructure:
+      - Application
+      - Domain
+      - Shared
+      Shared: []
+      Workers:
+      - Application
+      - Infrastructure
+      - Shared
+    composition_only_references:
+    - Api -> Infrastructure
+    - Workers -> Infrastructure
+    constraint: Shared and Workers are independent optional additions; only reference existing projects when actually
+      needed. Domain remains independent.
+rules:
+- All internal project reference graphs must be acyclic. Composition-only references may not be used by controllers,
+  endpoints or worker business execution code.
+- Transitive project references do not grant semantic permission to bypass layers. Concrete enforcement strategy
+  is pending.
+- A business rule has one owner. Reuse existing code before creating a new category or implementation.
+- Domain invariants belong in entities or value objects when natural; do not distribute the same rule across Rules,
+  Policies, Specifications and Validators.
+- Use an aggregate-owned organization OR independent Entities/ValueObjects for the same components; never duplicate
+  them.
+- Use Services or Commands/Queries according to approved patterns; do not implement the same use case twice. Controllers
+  and Endpoints are alternatives by default; mixed exposure requires a reason.
+- Settings contains typed options; Configuration contains technical configuration providers. Prefer provider-owned
+  settings when that adapter already owns the configuration.
+- Mappers transform models; Converters transform values. Serialization-specific converters belong to Serialization/Converters
+  where defined.
+- Public Contracts, internal DTOs, use case Results and public Responses have separate purposes. Avoid unnecessary
+  duplicate types when boundaries do not require them.
+- Models is a last-resort specific model category, never a catch-all or a duplicate of Entities, ValueObjects, DTOs
+  or ReadModels.
+- Rules represent individual conditions; Policies group decision criteria; Specifications express reusable predicates.
+  Choose one owner based on purpose.
+- Calculations owns mathematical business algorithms; Services owns domain behavior or application orchestration
+  depending on project. Strategies owns interchangeable behavior only if needed.
+- Files handles file content manipulation; Documents handles document formats; Storage persists files or objects.
+  Select the most specific actual responsibility.
+- Exceptions defines types; ErrorHandling translates or handles errors. Do not define duplicate exceptions for cosmetic
+  layering.
+- Provider-specific adapters live within an approved capability category or Integrations/[Provider], not a new root
+  category. Prefer the most specific existing capability.
+- Shared contains only genuine generic reuse. Domain must not reference Shared under this baseline; local pure helpers
+  may stay in Domain. A foundational library dependency requires approval.
+- Use the standard library or existing approved dependencies before introducing custom utilities. Do not add packages
+  merely to populate categories.
+- Utils, Helpers, Common, Managers, Misc, General, Others and BusinessLogic are not preauthorized categories. A
+  new category needs explicit approval and a defined responsibility.
+- Technology-specific folders such as GraphQL, Grpc, CQRS, outbox and provider adapters are conditional on actual
+  need and approved technology. The catalog does not approve packages or patterns.
+- Generated build output bin, obj and artifacts is excluded only when identified as actual generated output. Tracked
+  generated source requires controlled placement; no blanket bypass.
+- Except for required solution root categories at initialization, do not create empty folders. Do not create arbitrary nesting
+  or unused architectural abstractions. Validate paths deterministically and content semantically.
+projects:
+  Api:
+    directories:
+      Controllers:
+        purpose: HTTP controllers and endpoint delegation
+        expansion: contextual
+      Endpoints:
+        purpose: Minimal API endpoint definitions and delegation
+        expansion: contextual
+      Contracts:
+        purpose: Public transport contracts
+        expansion: closed
+        children:
+          Requests:
+            purpose: Public request models
+            expansion: contextual
+          Responses:
+            purpose: Public response models
+            expansion: contextual
+          Errors:
+            purpose: Public error contracts
+            expansion: contextual
+      Middlewares:
+        purpose: HTTP pipeline middleware
+        expansion: contextual
+      Filters:
+        purpose: MVC pipeline filters
+        expansion: closed
+        children:
+          Action:
+            purpose: Action filters
+            expansion: contextual
+          Authorization:
+            purpose: Authorization filters
+            expansion: contextual
+          Exception:
+            purpose: Exception filters
+            expansion: contextual
+          Resource:
+            purpose: Resource filters
+            expansion: contextual
+          Result:
+            purpose: Result filters
+            expansion: contextual
+      Authentication:
+        purpose: Host authentication mechanisms
+        expansion: closed
+        children:
+          Handlers:
+            purpose: Authentication handlers
+            expansion: contextual
+          Schemes:
+            purpose: Authentication scheme configuration
+            expansion: contextual
+      Authorization:
+        purpose: Host access control
+        expansion: closed
+        children:
+          Policies:
+            purpose: HTTP access policies
+            expansion: contextual
+          Requirements:
+            purpose: Authorization requirements
+            expansion: contextual
+          Handlers:
+            purpose: Authorization requirement handlers
+            expansion: contextual
+      Validators:
+        purpose: Transport-level input validation
+        expansion: contextual
+      Mappers:
+        purpose: Mapping public contracts to application models
+        expansion: contextual
+      Converters:
+        purpose: Presentation-specific value conversion outside serialization
+        expansion: contextual
+      Serialization:
+        purpose: Transport serialization configuration
+        expansion: closed
+        children:
+          Converters:
+            purpose: Serialization-specific converters
+            expansion: contextual
+      ModelBinders:
+        purpose: Custom HTTP model binding
+        expansion: contextual
+      Extensions:
+        purpose: Host extensions and dependency registration
+        expansion: contextual
+      Settings:
+        purpose: Typed host configuration
+        expansion: contextual
+      Constants:
+        purpose: Presentation-specific constants
+        expansion: contextual
+      Enums:
+        purpose: Presentation-specific enumerations
+        expansion: contextual
+      Exceptions:
+        purpose: Presentation-specific exception types
+        expansion: contextual
+      HealthChecks:
+        purpose: Host health check exposure and host checks
+        expansion: contextual
+      OpenApi:
+        purpose: OpenAPI customization
+        expansion: closed
+        children:
+          Filters:
+            purpose: OpenAPI filters when supported by approved tooling
+            expansion: contextual
+          Transformers:
+            purpose: OpenAPI transformers when supported by approved tooling
+            expansion: contextual
+      Hubs:
+        purpose: Real-time transport hubs
+        expansion: contextual
+      HostedServices:
+        purpose: Background processing hosted in the API
+        expansion: contextual
+      Resources:
+        purpose: Localized resource files
+        expansion: contextual
+      Properties:
+        purpose: SDK and host project properties
+        expansion: framework_controlled
+      wwwroot:
+        purpose: Public static assets when required
+        expansion: asset_controlled
+      Routing:
+        purpose: Route conventions and constraints
+        expansion: closed
+        children:
+          Constraints:
+            purpose: Custom route constraints
+            expansion: contextual
+      Versioning:
+        purpose: Public API versioning
+        expansion: contextual
+      ErrorHandling:
+        purpose: HTTP exception handling and error translation
+        expansion: closed
+        children:
+          Handlers:
+            purpose: Exception handlers
+            expansion: contextual
+          ProblemDetails:
+            purpose: Problem Details configuration and mapping
+            expansion: contextual
+      Formatters:
+        purpose: Custom HTTP formatters
+        expansion: closed
+        children:
+          Input:
+            purpose: Request formatters
+            expansion: contextual
+          Output:
+            purpose: Response formatters
+            expansion: contextual
+      Localization:
+        purpose: Host language and culture configuration
+        expansion: closed
+        children:
+          Providers:
+            purpose: Culture selection providers
+            expansion: contextual
+      RateLimiting:
+        purpose: HTTP rate limiting
+        expansion: closed
+        children:
+          Policies:
+            purpose: Rate limit policies
+            expansion: contextual
+      Attributes:
+        purpose: Presentation-specific attributes
+        expansion: contextual
+      Grpc:
+        purpose: Inbound gRPC endpoints
+        expansion: closed
+        children:
+          Protos:
+            purpose: gRPC protocol definitions
+            expansion: contextual
+          Services:
+            purpose: gRPC endpoint implementations
+            expansion: contextual
+          Interceptors:
+            purpose: gRPC host interceptors
+            expansion: contextual
+      GraphQL:
+        purpose: Inbound GraphQL API
+        expansion: closed
+        children:
+          Queries:
+            purpose: GraphQL query endpoints
+            expansion: contextual
+          Mutations:
+            purpose: GraphQL mutation endpoints
+            expansion: contextual
+          Subscriptions:
+            purpose: GraphQL subscription endpoints
+            expansion: contextual
+          Types:
+            purpose: GraphQL schema types
+            expansion: contextual
+          Resolvers:
+            purpose: GraphQL resolvers
+            expansion: contextual
+      Webhooks:
+        purpose: Inbound HTTP webhook adapters
+        expansion: contextual
+    root_expansion: closed
+    scope: Inbound transport, host composition and presentation. Logical Application is nested here only in stage
+      1.
+    stage_specific_mounts:
+      initial:
+        Application: projects.Application.directories
+      expanded: {}
+  Application:
+    directories:
+      Services:
+        purpose: Use case orchestration
+        expansion: contextual
+      Interfaces:
+        purpose: Application-owned ports and service contracts
+        expansion: closed
+        children:
+          Services:
+            purpose: Application service contracts
+            expansion: contextual
+          Persistence:
+            purpose: Application-specific persistence ports
+            expansion: contextual
+          Integrations:
+            purpose: External integration ports
+            expansion: contextual
+          Messaging:
+            purpose: Messaging ports
+            expansion: contextual
+          Security:
+            purpose: Application security ports
+            expansion: contextual
+          Storage:
+            purpose: Storage ports
+            expansion: contextual
+          Caching:
+            purpose: Cache ports
+            expansion: contextual
+          Notifications:
+            purpose: Notification ports
+            expansion: contextual
+          Transactions:
+            purpose: Transaction coordination ports
+            expansion: contextual
+          Identity:
+            purpose: Identity ports
+            expansion: contextual
+          Time:
+            purpose: Clock ports if platform support is insufficient
+            expansion: contextual
+          Files:
+            purpose: File manipulation ports
+            expansion: contextual
+      DTOs:
+        purpose: Internal use case input and output models
+        expansion: hybrid
+        children:
+          Requests:
+            purpose: Use case input DTOs
+            expansion: contextual
+          Responses:
+            purpose: Use case output DTOs
+            expansion: contextual
+        contextual_scope: Feature names only; use Requests/Responses consistently if present; no duplicate ownership.
+      Commands:
+        purpose: State-changing use cases when the selected pattern warrants it
+        expansion: contextual
+      Queries:
+        purpose: Read use cases when the selected pattern warrants it
+        expansion: contextual
+      Behaviors:
+        purpose: Cross-cutting use case pipeline behaviors
+        expansion: contextual
+      Validators:
+        purpose: Use case input validation
+        expansion: contextual
+      Mappers:
+        purpose: Application model mapping
+        expansion: contextual
+      Converters:
+        purpose: Application-specific value conversion
+        expansion: contextual
+      Extensions:
+        purpose: Application extensions and registration
+        expansion: contextual
+      Models:
+        purpose: Application models not covered by a more specific category
+        expansion: contextual
+      Calculations:
+        purpose: Application-specific calculations excluding fundamental business algorithms
+        expansion: contextual
+      Events:
+        purpose: Application event coordination
+        expansion: closed
+        children:
+          Handlers:
+            purpose: Application event handlers
+            expansion: contextual
+          Integration:
+            purpose: Integration event contracts owned by the application
+            expansion: contextual
+      Workflows:
+        purpose: Multi-step use case coordination
+        expansion: contextual
+      Authorization:
+        purpose: Use case authorization
+        expansion: closed
+        children:
+          Policies:
+            purpose: Use case access policies
+            expansion: contextual
+          Requirements:
+            purpose: Use case access requirements
+            expansion: contextual
+      Exceptions:
+        purpose: Application exception types
+        expansion: contextual
+      Enums:
+        purpose: Application-specific enumerations
+        expansion: contextual
+      Constants:
+        purpose: Application-specific constants
+        expansion: contextual
+      Settings:
+        purpose: Typed use case configuration
+        expansion: contextual
+      Results:
+        purpose: Use case outcomes
+        expansion: contextual
+      Pagination:
+        purpose: Application pagination models and contracts
+        expansion: contextual
+      ReadModels:
+        purpose: Dedicated query projections
+        expansion: contextual
+      Strategies:
+        purpose: Alternative use case orchestration strategies
+        expansion: contextual
+      Decorators:
+        purpose: Additional behavior around application components
+        expansion: contextual
+    root_expansion: closed
+    scope: Use case orchestration and application-owned contracts, independent of concrete infrastructure and transport.
+  Domain:
+    directories:
+      Entities:
+        purpose: Domain objects with identity, outside aggregate-owned organization
+        expansion: contextual
+      ValueObjects:
+        purpose: Domain objects defined by their values, outside aggregate-owned organization
+        expansion: contextual
+      Aggregates:
+        purpose: Aggregate-based ownership of entities and related domain components
+        expansion: hybrid
+        children:
+          '[Aggregate]':
+            purpose: Components owned by one aggregate
+            expansion: contextual
+      Services:
+        purpose: Domain behavior not naturally owned by an entity or value object
+        expansion: contextual
+      Calculations:
+        purpose: Business calculations and algorithms
+        expansion: contextual
+      Converters:
+        purpose: Conversions with business meaning
+        expansion: contextual
+      Extensions:
+        purpose: Domain-local extensions independent of infrastructure
+        expansion: contextual
+      Interfaces:
+        purpose: Domain-owned contracts
+        expansion: closed
+        children:
+          Repositories:
+            purpose: Domain repository contracts
+            expansion: contextual
+          Services:
+            purpose: Domain service contracts
+            expansion: contextual
+      Specifications:
+        purpose: Reusable domain predicates
+        expansion: contextual
+      Rules:
+        purpose: Independent domain rules
+        expansion: contextual
+      Policies:
+        purpose: Domain decision policies
+        expansion: contextual
+      Factories:
+        purpose: Complex domain object construction
+        expansion: contextual
+      Events:
+        purpose: Domain events
+        expansion: contextual
+      Exceptions:
+        purpose: Domain exception types
+        expansion: contextual
+      Validators:
+        purpose: Reusable domain validation without replacing entity invariants
+        expansion: contextual
+      GuardClauses:
+        purpose: Domain-local precondition checks
+        expansion: contextual
+      Models:
+        purpose: Domain models not covered by a more specific category
+        expansion: contextual
+      Enums:
+        purpose: Domain enumerations
+        expansion: contextual
+      Constants:
+        purpose: Domain constants
+        expansion: contextual
+      SeedWork:
+        purpose: Reusable foundations of this domain model
+        expansion: closed
+        children:
+          Abstractions:
+            purpose: Foundational domain abstractions
+            expansion: contextual
+          BaseTypes:
+            purpose: Foundational domain base types
+            expansion: contextual
+      Strategies:
+        purpose: Alternative domain behavior strategies
+        expansion: contextual
+      Comparers:
+        purpose: Comparison criteria with domain meaning
+        expansion: contextual
+      Results:
+        purpose: Domain operation outcomes
+        expansion: contextual
+    root_expansion: closed
+    scope: Business model, invariants and business algorithms. No internal project references or technical I/O.
+  Infrastructure:
+    directories:
+      Data:
+        purpose: Persistence implementations
+        expansion: closed
+        children:
+          Context:
+            purpose: Database contexts
+            expansion: contextual
+          Configurations:
+            purpose: Persistence model configuration
+            expansion: contextual
+          Repositories:
+            purpose: Concrete repositories
+            expansion: contextual
+          Migrations:
+            purpose: Database migrations
+            expansion: contextual
+          Seeders:
+            purpose: Initial data seeding
+            expansion: contextual
+          Interceptors:
+            purpose: Persistence interceptors
+            expansion: contextual
+          Converters:
+            purpose: Persistence value conversion
+            expansion: contextual
+          Models:
+            purpose: Persistence-specific models, only if needed
+            expansion: contextual
+          Mappers:
+            purpose: Persistence model mapping
+            expansion: contextual
+          Queries:
+            purpose: Technical query implementations
+            expansion: contextual
+          Transactions:
+            purpose: Transaction implementations
+            expansion: contextual
+          Connections:
+            purpose: Database connection management
+            expansion: contextual
+          Factories:
+            purpose: Persistence object factories
+            expansion: contextual
+          Scripts:
+            purpose: Database scripts
+            expansion: contextual
+          Providers:
+            purpose: Database-specific providers
+            expansion: contextual
+          UnitOfWork:
+            purpose: Unit of work implementations if not provided by the selected technology
+            expansion: contextual
+          TypeHandlers:
+            purpose: Provider-specific type handlers
+            expansion: contextual
+      Integrations:
+        purpose: External system adapters
+        expansion: hybrid
+        children:
+          '[Provider]':
+            purpose: Adapter for one external system or provider
+            expansion: hybrid
+            children:
+              Clients:
+                purpose: External service clients
+                expansion: contextual
+              Contracts:
+                purpose: External service transport contracts
+                expansion: contextual
+              Mappers:
+                purpose: External model mapping
+                expansion: contextual
+              Converters:
+                purpose: External value conversion
+                expansion: contextual
+              Handlers:
+                purpose: External interaction handlers
+                expansion: contextual
+              Settings:
+                purpose: Provider-specific typed configuration
+                expansion: contextual
+      Messaging:
+        purpose: Technical messaging adapters
+        expansion: closed
+        children:
+          Publishers:
+            purpose: Message publishing adapters
+            expansion: contextual
+          Consumers:
+            purpose: Message receiving adapters, not host use case orchestration
+            expansion: contextual
+          Outbox:
+            purpose: Transactional outbox implementation
+            expansion: contextual
+          Inbox:
+            purpose: Inbox and deduplication implementation
+            expansion: contextual
+          Contracts:
+            purpose: Transport-specific message contracts
+            expansion: contextual
+          Serialization:
+            purpose: Message serialization
+            expansion: contextual
+      Security:
+        purpose: Technical security implementations
+        expansion: closed
+        children:
+          Cryptography:
+            purpose: Cryptographic operations
+            expansion: contextual
+          Hashing:
+            purpose: Hashing implementations
+            expansion: contextual
+          Tokens:
+            purpose: Token implementations
+            expansion: contextual
+          Certificates:
+            purpose: Certificate operations
+            expansion: contextual
+          Secrets:
+            purpose: Secret access implementations, never secret values
+            expansion: contextual
+          DataProtection:
+            purpose: Data protection implementations
+            expansion: contextual
+      Identity:
+        purpose: Identity system implementations
+        expansion: closed
+        children:
+          Stores:
+            purpose: Identity persistence adapters
+            expansion: contextual
+          Providers:
+            purpose: Identity service adapters
+            expansion: contextual
+      Notifications:
+        purpose: Notification delivery implementations
+        expansion: closed
+        children:
+          Email:
+            purpose: Email delivery
+            expansion: contextual
+          Sms:
+            purpose: SMS delivery
+            expansion: contextual
+          Push:
+            purpose: Push delivery
+            expansion: contextual
+      Storage:
+        purpose: Persistent file and object storage
+        expansion: closed
+        children:
+          Files:
+            purpose: File storage adapters
+            expansion: contextual
+          Objects:
+            purpose: Object storage adapters
+            expansion: contextual
+      Caching:
+        purpose: Cache implementations
+        expansion: closed
+        children:
+          Memory:
+            purpose: In-memory cache adapters
+            expansion: contextual
+          Distributed:
+            purpose: Distributed cache adapters
+            expansion: contextual
+      Observability:
+        purpose: Technical observability
+        expansion: closed
+        children:
+          Logging:
+            purpose: Logging adapters
+            expansion: contextual
+          Metrics:
+            purpose: Metric instrumentation
+            expansion: contextual
+          Tracing:
+            purpose: Trace instrumentation
+            expansion: contextual
+          Auditing:
+            purpose: Technical audit recording, not business audit policy
+            expansion: contextual
+      Resilience:
+        purpose: Technical failure handling
+        expansion: closed
+        children:
+          Policies:
+            purpose: Retry, timeout and circuit breaker policies
+            expansion: contextual
+          Handlers:
+            purpose: Resilience handlers
+            expansion: contextual
+      Serialization:
+        purpose: Infrastructure serialization not owned by a more specific adapter
+        expansion: contextual
+      Converters:
+        purpose: Infrastructure value conversion not owned by a more specific adapter
+        expansion: contextual
+      Extensions:
+        purpose: Infrastructure registration and extensions
+        expansion: contextual
+      Settings:
+        purpose: Typed infrastructure configuration not owned by a more specific adapter
+        expansion: contextual
+      Constants:
+        purpose: Infrastructure constants
+        expansion: contextual
+      Enums:
+        purpose: Infrastructure enumerations
+        expansion: contextual
+      Exceptions:
+        purpose: Infrastructure exception types
+        expansion: contextual
+      HealthChecks:
+        purpose: External resource health check implementations
+        expansion: contextual
+      Networking:
+        purpose: Reusable outbound networking mechanisms
+        expansion: closed
+        children:
+          Http:
+            purpose: Outbound HTTP mechanisms
+            expansion: contextual
+          Grpc:
+            purpose: Outbound gRPC mechanisms
+            expansion: contextual
+          Handlers:
+            purpose: Reusable outbound networking handlers
+            expansion: contextual
+      Documents:
+        purpose: Document format generation and reading
+        expansion: closed
+        children:
+          Readers:
+            purpose: Document format readers
+            expansion: contextual
+          Writers:
+            purpose: Document format writers
+            expansion: contextual
+          Templates:
+            purpose: Technical document templates
+            expansion: contextual
+      Search:
+        purpose: Technical search and indexing adapters
+        expansion: closed
+        children:
+          Indexes:
+            purpose: Index implementations and mappings
+            expansion: contextual
+          Providers:
+            purpose: Search engine adapters
+            expansion: contextual
+      Localization:
+        purpose: Technical localization adapters
+        expansion: contextual
+      Configuration:
+        purpose: Configuration source implementations
+        expansion: closed
+        children:
+          Providers:
+            purpose: Configuration source providers
+            expansion: contextual
+      Scheduling:
+        purpose: Technical scheduling adapters
+        expansion: contextual
+      Files:
+        purpose: File content manipulation, not persistence
+        expansion: closed
+        children:
+          Readers:
+            purpose: File format readers
+            expansion: contextual
+          Writers:
+            purpose: File format writers
+            expansion: contextual
+          Compression:
+            purpose: Compression operations
+            expansion: contextual
+      Tenancy:
+        purpose: Technical tenant isolation and resolution adapters
+        expansion: contextual
+      FeatureFlags:
+        purpose: Feature flag provider adapters
+        expansion: contextual
+      Time:
+        purpose: Clock implementations if needed
+        expansion: contextual
+      AI:
+        purpose: External AI service adapters, not business decision logic
+        expansion: closed
+        children:
+          Clients:
+            purpose: AI service clients
+            expansion: contextual
+          Embeddings:
+            purpose: Embedding service adapters
+            expansion: contextual
+          Providers:
+            purpose: AI provider implementations
+            expansion: contextual
+    root_expansion: closed
+    scope: Concrete persistence and external technical adapters. No business decisions.
+  Shared:
+    directories:
+      Abstractions:
+        purpose: Universal technical abstractions
+        expansion: contextual
+      Extensions:
+        purpose: Reusable general-purpose extensions
+        expansion: contextual
+      Converters:
+        purpose: General-purpose value conversion
+        expansion: contextual
+      Serialization:
+        purpose: General-purpose serialization
+        expansion: contextual
+      Mathematics:
+        purpose: General-purpose mathematical algorithms
+        expansion: closed
+        children:
+          Statistics:
+            purpose: Generic statistical operations
+            expansion: contextual
+          Geometry:
+            purpose: Generic geometric operations
+            expansion: contextual
+          Numerical:
+            purpose: Generic numerical methods
+            expansion: contextual
+          Algebra:
+            purpose: Generic algebra operations
+            expansion: contextual
+      Collections:
+        purpose: General-purpose collection operations
+        expansion: contextual
+      Formatting:
+        purpose: Generic value formatting
+        expansion: contextual
+      Parsing:
+        purpose: Generic parsing
+        expansion: contextual
+      Validation:
+        purpose: Generic technical validation
+        expansion: contextual
+      GuardClauses:
+        purpose: Generic precondition checks
+        expansion: contextual
+      Results:
+        purpose: Generic result representations
+        expansion: contextual
+      Factories:
+        purpose: Generic object construction helpers
+        expansion: contextual
+      Comparers:
+        purpose: Generic comparison implementations
+        expansion: contextual
+      Constants:
+        purpose: Generic technical constants
+        expansion: contextual
+      Enums:
+        purpose: Generic technical enumerations
+        expansion: contextual
+      Exceptions:
+        purpose: Generic technical exceptions
+        expansion: contextual
+      Settings:
+        purpose: Generic typed configuration models
+        expansion: contextual
+      Attributes:
+        purpose: Generic attributes
+        expansion: contextual
+      Reflection:
+        purpose: Generic reflection operations
+        expansion: contextual
+      Text:
+        purpose: Generic text processing
+        expansion: contextual
+      DateTime:
+        purpose: Generic date and time operations
+        expansion: contextual
+      Expressions:
+        purpose: Generic expression operations
+        expansion: contextual
+      Equality:
+        purpose: Generic equality operations
+        expansion: contextual
+      Encoding:
+        purpose: Generic encoding operations
+        expansion: contextual
+    root_expansion: closed
+    scope: Optional general-purpose technical library, independent of all internal projects and business rules.
+  Workers:
+    directories:
+      HostedServices:
+        purpose: Continuous hosted processes
+        expansion: contextual
+      Jobs:
+        purpose: Discrete background task triggers
+        expansion: contextual
+      Consumers:
+        purpose: Message-triggered use case invocation
+        expansion: contextual
+      Schedulers:
+        purpose: Scheduling configuration and triggers
+        expansion: contextual
+      Handlers:
+        purpose: Host-specific event handling
+        expansion: contextual
+      Settings:
+        purpose: Typed worker host configuration
+        expansion: contextual
+      Extensions:
+        purpose: Worker host registration and extensions
+        expansion: contextual
+      Validators:
+        purpose: Worker input validation
+        expansion: contextual
+      Constants:
+        purpose: Worker host constants
+        expansion: contextual
+      Enums:
+        purpose: Worker host enumerations
+        expansion: contextual
+      Exceptions:
+        purpose: Worker host exception types
+        expansion: contextual
+      HealthChecks:
+        purpose: Worker host health checks
+        expansion: contextual
+      Properties:
+        purpose: SDK and worker project properties
+        expansion: framework_controlled
+      Dispatchers:
+        purpose: Worker dispatch coordination
+        expansion: contextual
+      Triggers:
+        purpose: Worker trigger adapters
+        expansion: contextual
+      Queues:
+        purpose: Worker queue orchestration, not transport implementation
+        expansion: contextual
+      Observability:
+        purpose: Worker host instrumentation
+        expansion: contextual
+    root_expansion: closed
+    scope: Optional background execution host. Invoke application use cases without duplicating them.
+test_projects:
+  status: approved_catalog_internal_layout_and_reference_policy
+  location: tests/
+  naming_pattern: '<ProjectName>.<Type>'
+  catalog_closed: true
+  materialization: Create projects only when needed. Actual verification needs take precedence over suggested stages. New project creation remains subject to governance.
+  types:
+    UnitTests:
+      purpose: Isolated behavior, algorithms and business rules.
+      kind: executable_test_suite
+    IntegrationTests:
+      purpose: Interaction between components, databases and external services.
+      kind: executable_test_suite
+    FunctionalTests:
+      purpose: Application behavior in a controlled environment.
+      kind: executable_test_suite
+    ContractTests:
+      purpose: Contract compatibility between independent systems.
+      kind: executable_test_suite
+    EndToEndTests:
+      purpose: Complete flows through real system components.
+      kind: executable_test_suite
+    ArchitectureTests:
+      purpose: Verification of architectural restrictions.
+      kind: executable_test_suite
+    PerformanceTests:
+      purpose: Performance, load and resource consumption verification.
+      kind: executable_test_suite
+    TestSupport:
+      purpose: Reusable test-only infrastructure.
+      kind: support_library
+  suggested_stages:
+    initial: [UnitTests, ArchitectureTests]
+    intermediate: [UnitTests, ArchitectureTests, IntegrationTests, FunctionalTests]
+    complete: [UnitTests, ArchitectureTests, IntegrationTests, FunctionalTests, ContractTests, EndToEndTests, PerformanceTests, TestSupport]
+  reference_constraints:
+    production_to_test_projects: forbidden
+    executable_suite_to_executable_suite: forbidden
+    executable_suite_to_test_support: permitted_when_needed
+    test_support_to_executable_suite: forbidden
+  production_references:
+    status: approved
+    interpretation: Direct project references to existing production projects only. Permitted references must be necessary; conditional references require a documented test-specific justification. Unlisted references are forbidden by default. Transitive access does not override responsibility or isolation rules.
+    matrix:
+      UnitTests:
+        permitted_when_needed: [Api, Application, Domain, Infrastructure, Shared, Workers]
+        conditional: []
+      IntegrationTests:
+        permitted_when_needed: [Api, Application, Domain, Infrastructure, Shared, Workers]
+        conditional: []
+      FunctionalTests:
+        permitted_when_needed: [Api, Application, Workers]
+        conditional: [Domain, Infrastructure, Shared]
+      ContractTests:
+        permitted_when_needed: [Api, Application, Infrastructure, Workers]
+        conditional: [Domain, Shared]
+      EndToEndTests:
+        permitted_when_needed: []
+        conditional: [Api, Application, Workers]
+      ArchitectureTests:
+        permitted_when_needed: [Api, Application, Domain, Infrastructure, Shared, Workers]
+        conditional: []
+      PerformanceTests:
+        permitted_when_needed: [Api, Application, Domain, Infrastructure, Shared, Workers]
+        conditional: []
+      TestSupport:
+        permitted_when_needed: []
+        conditional: [Api, Application, Domain, Infrastructure, Shared, Workers]
+    behavioral_constraints:
+      UnitTests: Do not use real external resources during execution; verify isolated behavior.
+      IntegrationTests: Use isolated and controlled environments.
+      FunctionalTests: Verify complete application behaviors in a controlled environment.
+      ContractTests: Verify contracts without unnecessary implementation coupling.
+      EndToEndTests: Prefer public interfaces; avoid direct access to internal implementations.
+      ArchitectureTests: Inspect structure and dependencies without modifying them.
+      PerformanceTests: Use controlled measurement environments and conditions.
+      TestSupport: Reference production only when necessary for reusable test-only support components.
+    protection: No test reference may justify an improper production architecture change. New external dependencies require approval. Preserve all existing test-to-test and production-to-test restrictions.
+  cross_cutting:
+    techniques: [property_based, parameterized, fuzz, differential, metamorphic]
+    classifications: [regression, security, smoke, risk]
+    quality_verification: [mutation_testing, independent_verification]
+    rule: Do not create separate projects solely for these techniques, classifications or verification methods.
+  internal_layout:
+    status: approved
+    rigidity: Enforce project types, auxiliary category names, reference constraints and test reliability. Permit flexible feature organization, class structure and file size.
+    executable_suites:
+      root_expansion: hybrid
+      contextual_slots: [Component, Layer, Feature]
+      contextual_rule: Organize tests autonomously by actual component, layer or feature under the verification purpose. Techniques and classifications remain cross-cutting. Do not introduce unapproved universal auxiliary categories or conceal responsibility violations in contextual paths.
+      auxiliary_categories: all_declared
+    auxiliary_directories:
+      Fixtures: {purpose: Test environment setup and lifecycle, expansion: contextual}
+      Builders: {purpose: Test object construction, expansion: contextual}
+      Factories: {purpose: Creation of test instances and components, expansion: contextual}
+      Generators: {purpose: Generation of test inputs including property-based tests, expansion: contextual}
+      TestData: {purpose: Static test data and input datasets, expansion: contextual}
+      TestDoubles: {purpose: Controlled dependency substitutes, expansion: contextual}
+      Assertions: {purpose: Reusable custom assertions, expansion: contextual}
+      Oracles: {purpose: Independent references for expected results, expansion: contextual}
+      Snapshots: {purpose: Previously validated reference outputs, expansion: contextual}
+      Extensions: {purpose: Test-specific extensions, expansion: contextual}
+      Settings: {purpose: Test environment configuration, expansion: contextual}
+      Scenarios: {purpose: Reusable scenario definitions, expansion: contextual}
+    test_support:
+      root_expansion: closed
+      auxiliary_categories: [Fixtures, Builders, Factories, Generators, TestData, TestDoubles, Assertions, Oracles, Extensions, Settings]
+      extraction_rule: Extract only when actually reused by different test projects. No executable test suite in TestSupport.
+    autonomy: Organize and reorganize tests within these boundaries for efficiency, requirement traceability and failure diagnosis. Preserve behavioral guarantees and approved verification rules.
+    materialization: Create optional directories only when needed.
+quality_policy:
+  contract_id: quality
+  profile: dotnet
+pending:
+- Common machine-readable root contract; generated tracked source placement.
+- Precise validator implementation, reference and namespace rules, exceptions mechanism, CI integration and verification
+  fixtures.
+- Naming conventions and any additional normalization of overlapping categories; validate incrementally with fixtures
+  and representative runnable projects, then perform integrated acceptance in a real project.
+- Specialized projects such as Aspire AppHost/ServiceDefaults and independent migrations require approval.
+- Validate the established React and full-stack integration contracts, documentation generation and skill packaging during implementation.
+references:
+- https://learn.microsoft.com/dotnet/architecture/modern-web-apps-azure/common-web-application-architectures
+- https://learn.microsoft.com/dotnet/architecture/microservices/microservice-ddd-cqrs-patterns/ddd-oriented-microservice
+- https://learn.microsoft.com/aspnet/core/
+- https://learn.microsoft.com/ef/core/
+- https://learn.microsoft.com/dotnet/core/extensions/workers
+- https://learn.microsoft.com/nuget/consume-packages/central-package-management
+- https://github.com/dotnet/eShop
+- https://github.com/ardalis/CleanArchitecture
+- https://github.com/jasontaylordev/CleanArchitecture

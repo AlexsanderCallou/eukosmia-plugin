@@ -1,0 +1,56 @@
+# Eukosmia standard. Source: specification 0.50, section 10 ("Pastas auxiliares da raiz").
+# Applies to every project, whatever the technology. Technology standards
+# (dotnet, react, fullstack-dotnet-react) refer to this policy and do not redefine it.
+contract_id: universal
+contract_version: 0.1.0
+language: en
+scope: Every project root, whatever the technology. For a technology without an
+  Eukosmia standard, this is the only structure standard that applies.
+governance:
+  technology_standard_prevails: A technology standard approved by the user prevails over
+    generic recommendations. Without one, recommend a structure proportional to the chosen
+    profile; never improvise when a standard applies.
+  new_category_requires_approval: A new organizational category, layer or responsibility
+    that the standard does not declare requires user approval.
+  standard_change_requires_approval: Changing a standard, adding an exception or disabling a
+    check requires user approval. Never change a standard to approve your own deviation.
+  no_automatic_migration: Never migrate an existing project automatically. Inventory the
+    divergences and propose a baseline for approval.
+root:
+  required_directories:
+    src: Production source code.
+    tests: Tests, organized at the first level by verification purpose.
+    docs: Human-facing documentation, including the derived C4 view.
+    ai: AI work environment (technical architecture model, decisions, memory, reports).
+  required_files:
+    AGENTS.md: AI entry point. Holds permanent instructions and the "## Eukosmia" project
+      configuration section.
+    README.md: Human entry point.
+  optional_directories:
+    scripts: Automation, maintenance and task execution scripts.
+    deploy: Deployment configuration and infrastructure provisioning.
+    tools: Auxiliary tools, generators and architecture validators.
+  generated_directories:
+    artifacts: Build and publish outputs. Do not version.
+rules:
+  - id: universal.materialize-when-needed
+    rule: Create optional categories only when needed. You may subdivide them by specific
+      purpose; do not create new universal categories or move responsibilities.
+  - id: universal.tool-folders
+    rule: Tool folders such as .config/, .github/, .devcontainer/ and .vscode/ depend on the
+      approved ecosystem. Do not create them automatically. Approval of a category does not
+      authorize installing tools, adding dependencies, deploying or running Git operations.
+  - id: universal.shared-folders
+    rule: Shared, Common, Utils and Helpers folders are allowed only with a defined
+      responsibility and content. They are not a dumping ground. Shared business rules stay
+      under the responsible domain.
+  - id: universal.organization-style
+    rule: Organization by layer, by feature or hybrid are generic options; none is a universal
+      default. Recommend one and get approval when relevant.
+  - id: universal.responsibility
+    rule: Each folder category defines responsibility, allowed content, allowed dependencies
+      and expansion rule. Check both location and real responsibility; not every semantic
+      responsibility is automatically verifiable.
+  - id: universal.depth
+    rule: Avoid folders without purpose, files in improper places, deep hierarchy in small
+      projects and disorder in large ones.

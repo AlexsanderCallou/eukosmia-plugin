@@ -1,0 +1,151 @@
+# Eukosmia standard. Source: baseline 0.50. Fields about eko enforcement describe future tooling; today the agent checks by reading.
+# Path references below use the baseline layout. In this plugin: universal policy (ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md) = standards/universal.yaml; <id>/contrato-estrutural.yaml = standards/<id>.yaml; quality.yaml = standards/quality.yaml.
+contract_version: 0.1.1
+contract_id: fullstack-dotnet-react
+status: delegated_design_pending_operational_validation
+language: en
+scope: Single-product monorepository containing an ASP.NET Core HTTP API and one React TypeScript SPA.
+composition:
+  universal_policy: universal
+  resolution: Resolve by contract ID and pinned version in the installed registry. Authoring paths below are documentation references only.
+  parents:
+    dotnet:
+      contract_id: dotnet
+      path: ../dotnet/contrato-estrutural.yaml
+      version: 0.7.1
+    react:
+      contract_id: react
+      path: ../react/contrato-estrutural.yaml
+      version: 0.1.1
+  precedence: Apply universal policy once, then each parent to its mapped paths. This overlay changes only explicitly listed path and integration rules. Conflicts or incompatible versions block validation; never silently replace a parent policy.
+  no_duplicate_parent_rules: true
+  migration: Preserve existing layouts until explicitly approved migration. Multiple products, multiple independent SPAs, framework-managed SSR or polyrepo require a separately approved overlay.
+  governance: Parent dependency, version, architecture, integrity, testing and Git approval policies remain in force. This delegated design does not authorize installation, migration, deployment or implementation.
+layout:
+  required_root_directories: [src, tests, docs, ai]
+  root_files: Merge the parent root file catalogs; materialize shared files once. Preserve the universal README.md and AGENTS.md. No automatic addition of an SDK, package or service.
+  source:
+    expansion: closed
+    backend:
+      path: src/backend
+      purpose: Production .NET projects; apply the existing project catalog and evolution stages unchanged.
+    frontend:
+      path: src/frontend
+      purpose: React source; apply the React source catalog unchanged except for the explicit Vite entry and public asset mapping.
+  tests:
+    expansion: closed
+    backend:
+      path: tests/backend
+      purpose: Apply the .NET test project catalog and reference constraints unchanged.
+    frontend:
+      path: tests/frontend
+      purpose: Apply the React test purpose catalog and constraints unchanged.
+    system:
+      path: tests/system
+      materialization: Conditional; only when verification crosses both technological boundaries.
+      expansion: closed
+      categories:
+        contract: Verify interoperability across the actual HTTP boundary using approved contracts and independent expectations.
+        e2e: Critical browser-to-API-to-persistence flows with controlled real services.
+        performance: End-to-end performance and resource budgets when required.
+        architecture: Full-stack boundary, configuration and integration enforcement not covered by the parent suites.
+        support: Non-executable system test fixtures, data, environment and orchestration helpers.
+      constraints: No production imports from tests. No executable suite depends on another. System suites use public interfaces and system support only; no direct production internals or cross-suite code reuse.
+  materialization: Create required roots and source areas at initialization; create test areas, optional modules and auxiliary categories as needed by actual verification. Do not create empty optional folders.
+  shared_product_areas:
+    docs: One product documentation, backlog and roadmap.
+    ai: One technical knowledge area, specification set and memory policy.
+    tools: Shared validator and approved auxiliary tooling when needed.
+    scripts: Shared orchestration when needed.
+    deploy: Approved deployment configuration when needed.
+    artifacts: Generated outputs and validation evidence, excluded from version control.
+path_mappings:
+  dotnet:
+    source_root: src/backend
+    test_root: tests/backend
+    solution_root: '.'
+    root_configuration: '.'
+    rule: Keep one solution and central build/NuGet/SDK settings in repository root; include all applicable .NET production and test projects. No Node package project required in the solution.
+  react:
+    source_root: src/frontend
+    test_root: tests/frontend
+    package_root: '.'
+    tool_configuration_root: '.'
+    vite_root: src/frontend
+    html_entry: src/frontend/index.html
+    public_assets: src/frontend/public
+    env_dir: src/frontend
+    frontend_env_template: src/frontend/.env.example
+    build_output: artifacts/build/frontend
+    rule: Single npm package and lockfile at repository root. Configure Vite root, output, aliases, publicDir and envDir explicitly. TypeScript, ESLint, Vitest, Playwright and dependency analysis resolve mapped source/test paths; include tests in applicable type checking. Keep the parent source layer catalog, with only the additional entry/assets/env paths explicitly allowed here. No separate frontend workspace required.
+  root_collisions:
+    remapped_parent_root_files:
+      react:
+        index.html: src/frontend/index.html
+    shared_files: [.editorconfig, .gitignore, .gitattributes, README.md, AGENTS.md]
+    compose: Single root compose.yaml only if approved and needed; deployment details under deploy as appropriate.
+    env: Root .env.example is optional deployment configuration; frontend example lives at the mapped path. Never store real secrets in templates or browser build inputs.
+    generated: Exclude only identified generated paths (including root node_modules and actual bin/obj). Do not use gitignore alone as an exclusion policy.
+integration:
+  protocol: HTTPS HTTP API; relative /api routes by default. The browser never accesses persistence or backend internals directly.
+  authority:
+    backend: Authoritative persisted business rules, data, calculations, validation, authentication enforcement and authorization.
+    frontend: Presentation, navigation, transient state and UX validation; clearly identify non-authoritative estimates. Never duplicate authoritative calculations or trust browser validation for security.
+  public_contract:
+    source: ASP.NET Core public endpoints and transport DTOs under the approved Api catalog; do not expose internal domain or persistence types.
+    format: OpenAPI
+    published_snapshot: ai/contracts/api/openapi.json
+    generated_types: src/frontend/shared/api/generated/schema.ts
+    policy: Export a reproducible OpenAPI snapshot from the API with an approved version-compatible generator. Keep one versioned derived snapshot and versioned generated TypeScript types; no manual edits or parallel handwritten transport schemas. Generate into temporary artifacts for comparison during validation. Approved API behavior and acceptance criteria remain the source of semantic truth; generated schemas alone are not a test oracle.
+    tools:
+      generation_dotnet: ASP.NET Core OpenAPI generation for compatible SDK; approved alternative only for legacy compatibility.
+      generation_typescript: openapi-typescript CLI; prefer type generation plus existing shared transport over a second HTTP abstraction.
+      compatibility: oasdiff CLI against trusted approved baseline when existing consumers or released contract exist.
+    gate: Block stale generated types, invalid schema, unauthorized contract changes, unapproved breaking changes and mandatory unavailable checks. Approved intentional breaking changes require migration or coordinated release plan; no silent baseline renewal. Verify actual serialization, nullability, errors, authorization and numeric/date representations through tests.
+    generation_safety: Use controlled build environment without production secrets or side effects; do not fetch arbitrary untrusted external schema references.
+  security:
+    - Prefer same-origin production routing and a development proxy restricted to approved API paths and targets; no permissive CORS as a shortcut.
+    - If different origins are required, configure exact allowed origins and credentials according to the approved authentication design; CORS is not authorization.
+    - Authentication mechanism is project-specific and needs approval. For cookie auth use appropriate Secure, HttpOnly and SameSite settings and CSRF protection for state-changing operations.
+    - No secrets, database credentials or private service keys in frontend bundles or Vite public environment variables.
+    - Validate access on every protected API operation; isolate test environments and use non-production data.
+    - API errors must remain API errors; SPA fallback must never mask missing API endpoints or failed API responses.
+execution:
+  development: Start API and Vite separately from the repository root via approved scripts; Vite proxies /api to the local backend with appropriate TLS trust. No disable-TLS workaround. No mandatory Docker, Aspire or reverse proxy process for local development.
+  build: Build and validate .NET and React independently; use existing SDK and pinned npm dependency graph. Generate and verify contract before frontend build. Stage outputs in artifacts/build; no generated binaries committed.
+  deployment:
+    default: Same-origin logical deployment; for simple projects optionally publish the static SPA assets with the API via approved build packaging. Keep source trees separate.
+    alternative: Separate static hosting and API behind approved same-origin routing or explicitly configured cross-origin policy when justified.
+    policy: Do not require a cloud service, container, orchestrator or reverse proxy installation. Deployment topology and infrastructure changes need approval. No automatic deployment.
+  test_environment: Playwright may start both development/test servers; use isolated test database and controlled dependencies. Do not use real production credentials or data.
+verification:
+  strategy: Apply seven universal testing foundations and both parent quality policies without a new percentage threshold. Keep backend, frontend and system evidence distinct. Do not repeat the same guarantee across suites without distinct purpose.
+  cross_stack_required_when_applicable:
+    - Confirm HTTP contract, generated type freshness and compatibility with approved baseline.
+    - Verify actual request/response behavior including invalid input, authorization and error handling.
+    - Exercise affected critical user flows through real browser and API, with isolated persistence where relevant.
+    - Validate production frontend build and deployment routing, including deep links and API 404 behavior when deployment packaging changes.
+    - Check secrets exposure, public asset boundaries and configuration drift.
+  eukosmia:
+    architecture: One universal engine runs both existing adapters and the overlay integration checks. No third independent analyzer stack.
+    fast: Structure, integrity, affected parent dependency checks and relevant integration contract freshness checks.
+    standard: Both applicable parent Standard checks and affected cross-stack contract tests; include relevant system tests by risk.
+    full: Both applicable parent Full checks, compatibility verification and applicable system flows, production packaging/routing, security and performance checks.
+    impact: Changes to public API, schema generation, routing, auth or shared deployment configuration invalidate affected evidence on both sides. Unknown impact expands scope. Reuse only verified evidence under universal rules.
+    gating: Any mandatory failed, unavailable or invalid verification prevents approval. Partial runs never imply whole-product compliance. Report backend, frontend and system separately and consolidate without averaging away violations.
+    dependencies: All proposed additional tools need version, license, compatibility and installation approval before implementation; do not assume available tooling.
+references:
+  - https://learn.microsoft.com/en-us/visualstudio/javascript/tutorial-asp-net-core-with-react?view=vs-2022
+  - https://learn.microsoft.com/en-us/aspnet/core/fundamentals/openapi/aspnetcore-openapi?view=aspnetcore-9.0
+  - https://openapi-ts.dev/cli
+  - https://github.com/oasdiff/oasdiff
+  - https://vite.dev/config/server-options
+  - https://vite.dev/config/shared-options
+  - https://vite.dev/guide/env-and-mode
+  - https://learn.microsoft.com/en-us/aspnet/core/security/anti-request-forgery
+  - https://learn.microsoft.com/en-us/aspnet/core/fundamentals/static-files
+  - https://playwright.dev/docs/test-webserver
+limitations:
+  - Structural policy draft; not executable under a finalized Eukosmia schema yet.
+  - No runtime or integration test, package installation, deployment, or generator compatibility trial has been performed.
+  - The root package mapping, generated snapshot/type versioning, API tools and deployment profile are delegated design choices, not official mandatory React or .NET layouts.
