@@ -38,6 +38,21 @@ The `## Eukosmia` section of `AGENTS.md` records the mode: `ai-memory` or
   the continuity record. In fallback mode, update `ai/memory/CONTEXT.md`
   with the current state, the pending items and the next action.
 
+## Session end
+
+The user ends a session with phrases such as "terminamos", "terminamos por
+hoje", "até amanhã", "fechar por hoje" or "that's all for today".
+
+1. Finish the work requested in the same message, if any.
+2. Update the continuity record. In fallback mode, edit
+   `ai/memory/CONTEXT.md`: current state, pending items (include risks the
+   session found, for example a missing feature) and the next action. In
+   ai-memory mode, follow its session-end procedure.
+3. Tell the user what you recorded and where.
+
+Do this also when the session was short or the change was small. Never
+skip step 2 to answer faster.
+
 ## What goes where
 
 | Content | Place |
@@ -56,6 +71,7 @@ Never store secrets.
 
 | Thought | Reality |
 |---|---|
+| "It was a tiny session, nothing to record" | Session end always updates the continuity record. |
 | "I'll note today's progress in AGENTS.md" | Session state goes to memory, not AGENTS.md. |
 | "The memory says we use X" | Check the official source. Memory never overrides decisions. |
 | "ai-memory is down, I'll just use CONTEXT.md" | Report the failure. No silent fallback. |

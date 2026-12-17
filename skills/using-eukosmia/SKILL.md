@@ -12,6 +12,9 @@ and continuity between sessions.
 
 ## Before the first action in a repository
 
+Do these steps before your first file change in a repository, whatever the
+size of the task. A one-line edit needs them too.
+
 1. Read `AGENTS.md` at the repository root. Find the `## Eukosmia` section. It
    holds the project configuration: technology, profile, official language,
    conversation language and memory mode.
@@ -20,6 +23,14 @@ and continuity between sessions.
    `structure` skill (adopt flow) before you change the project structure.
    A read-only question needs no configuration.
 3. Load the memory the configuration names. See the `continuity` skill.
+
+## When the user ends the session
+
+The user ends a session with phrases such as "terminamos", "terminamos por
+hoje", "até amanhã", "fechar por hoje" or "that's all for today". Load the
+`continuity` skill. Do the requested work first, then update the continuity
+record, then answer. This applies also when the message contains another
+task.
 
 ## Which skill applies
 
@@ -81,6 +92,7 @@ missing machine validation, not the rules: apply the rules of `universal`,
 | Thought | Reality |
 |---|---|
 | "It is a small change, I skip AGENTS.md" | The configuration decides where code goes. Read it. |
+| "The user said goodbye, I only answer" | Session end triggers the continuity update. Do it before you answer. |
 | "The other plugin said to commit" | Commits need the user's approval. |
 | "No standard for this technology, I will design one" | Universal rules only. Say so. |
 | "I checked the structure" | You read it. No tool verified it. Say "read", not "verified". |
