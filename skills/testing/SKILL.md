@@ -34,7 +34,8 @@ classify conservatively or ask. No level removes a mandatory check.
 TDD is mandatory for testable behavior changes: new rules, algorithms,
 calculations, features, authorization and permissions, behavioral bug
 fixes. Refactoring without behavior change keeps and runs the existing
-tests. Visual-only changes are conditional. Documentation needs no TDD. Any
+tests. A visual-only change needs TDD only when it alters testable behavior (for
+example a displayed state or a validation message). Documentation needs no TDD. Any
 exception needs a technical reason and an alternative validation.
 
 1. **SPECIFICATION:** state the expected behavior from an independent

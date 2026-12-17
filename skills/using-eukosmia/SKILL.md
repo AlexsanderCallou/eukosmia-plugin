@@ -41,7 +41,7 @@ the `governance` skill (what needs approval) and the `communication` skill
 Load every Eukosmia skill whose row matches the task with the Skill tool
 before your first file change. Do this before you start the workflow of
 another plugin (for example brainstorming or planning). Small tasks are not
-an exception. Two rows are often missed:
+an exception. These cases are often missed:
 
 - A request to create a project or an app (an API, a SPA, a site, a
   screen), in a directory without the `## Eukosmia` section, loads

@@ -49,8 +49,8 @@ composition and the boundary.
   change. The generator tools (`openapi-typescript`, `oasdiff`) are
   dependencies: installing them needs approval (`governance`).
 - If the generation tooling, the snapshot or the generated types do not
-  exist yet: change the backend, ask for approval to add the tooling, and
-  record "regenerate the contract and types" as a pending item. Do not
+  exist yet, change the backend. Ask for approval to add the tooling.
+  Record "regenerate the contract and types" as a pending item. Do not
   write the transport types by hand as a substitute.
 - A breaking change needs a decision and a coordinated migration.
 - Generated schemas are not a test oracle. Tests check behavior against the
