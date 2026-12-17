@@ -37,6 +37,11 @@ claude -p "<prompt>" --plugin-dir /path/to/eukosmia-plugin   # with plugin
 claude -p "<prompt>"                                         # baseline
 ```
 
+`run.sh <id> <baseline|plugin> <out-dir>` does the same for one scenario
+file and writes the transcript (`.jsonl`, `.txt`) and the final file tree
+(`.tree`) to `<out-dir>`. Run scenarios one at a time: each run is a full
+agent session and uses the account's usage quota.
+
 Other plugins installed on the machine stay active. That is the real
 coexistence condition the plugin must handle.
 
