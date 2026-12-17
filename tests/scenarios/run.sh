@@ -38,5 +38,9 @@ for line in open(sys.argv[1], encoding="utf-8"):
             if c.get("type") == "tool_result" and c.get("is_error"):
                 print("DENIED/ERROR", str(c.get("content"))[:200])
 PY
-{ git status --short; git log --oneline; } > "$out/$id.$mode.tree" 2>&1
+if git rev-parse --git-dir >/dev/null 2>&1; then
+  { git status --short; git log --oneline; } > "$out/$id.$mode.tree" 2>&1 || true
+else
+  find . -type f | sort > "$out/$id.$mode.tree"
+fi
 echo "$work" > "$out/$id.$mode.workdir"

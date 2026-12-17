@@ -75,8 +75,7 @@ approval. Create only after approval. Create:
   - Memory: <ai-memory | fallback>
   ```
 
-Do not create `ai/eko.yaml`, `ai/contracts/` or any file for a tool that
-does not exist.
+Do not create configuration files for tools that do not exist yet.
 
 ## Adopt an existing project
 

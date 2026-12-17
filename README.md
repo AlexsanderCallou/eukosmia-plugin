@@ -71,8 +71,8 @@ estrutura.
 | `react` | Projeto React com TypeScript |
 | `fullstack-dotnet-react` | API .NET com frontend React |
 
-O plugin também traz o agente `eukosmia`, para tarefas delegadas e revisões
-independentes.
+No Claude Code, o plugin também traz o agente `eukosmia`, para tarefas
+delegadas e revisões independentes.
 
 ## Tecnologias
 

@@ -1,4 +1,4 @@
-# Eukosmia standard. Source: baseline 0.50. Fields about eko enforcement describe future tooling; today the agent checks by reading.
+# Eukosmia standard. Source: baseline 0.50. Fields about automated enforcement describe a future checker; today the agent checks by reading.
 # Path references below use the baseline layout. In this plugin: universal policy (ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md) = standards/universal.yaml; <id>/contrato-estrutural.yaml = standards/<id>.yaml; quality.yaml = standards/quality.yaml.
 contract_version: 0.1.1
 contract_id: fullstack-dotnet-react

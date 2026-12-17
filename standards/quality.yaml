@@ -1,4 +1,4 @@
-# Reference only: the agent does not apply these numbers. Enforcement belongs to the future eko.
+# Reference only: the agent does not apply these numbers. Enforcement belongs to a future automated checker.
 contract_id: quality
 contract_version: 0.1.0
 status: consolidated_policy_catalog_pending_executable_schema_and_validation
