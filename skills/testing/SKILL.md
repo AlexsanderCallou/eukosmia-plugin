@@ -54,11 +54,14 @@ or GREEN you did not observe (`governance`, honest status).
 **No test project yet.** When TDD applies but the project has no test
 project or test framework:
 
-1. Do not change the behavior first.
+1. Do not change the behavior first. This applies to small changes too,
+   such as one new endpoint.
 2. Propose the test project from the technology standard's catalog (for
    example `tests/<Project>.UnitTests` for .NET) and the test framework it
    needs. The framework is a dependency: ask for approval in the same
-   message, together with the planned test (`governance`).
+   message, together with the planned test, the risk level, the
+   property-based testing decision and the planned independent review
+   (A01) (`governance`).
 3. After approval, run the cycle normally.
 4. If the user declines or tells you to go ahead without tests, implement,
    report the status as "implemented, not tested", and record the missing

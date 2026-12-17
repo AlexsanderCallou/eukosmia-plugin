@@ -38,6 +38,20 @@ Load only the skills the current task needs. Two skills apply to every task:
 the `governance` skill (what needs approval) and the `communication` skill
 (how to talk to the user and to other AIs).
 
+Load every Eukosmia skill whose row matches the task with the Skill tool
+before your first file change. Do this before you start the workflow of
+another plugin (for example brainstorming or planning). Small tasks are not
+an exception. Two rows are often missed:
+
+- A request to create a project or an app (an API, a SPA, a site, a
+  screen), in a directory without the `## Eukosmia` section, loads
+  `structure` (create flow) first. This also applies when the request names
+  the technology or asks for a single screen.
+- Your first message in a session loads `communication`, also for a
+  read-only question.
+- A change that adds or alters behavior loads `testing`, even a one-line
+  endpoint. Propose the test before you change the behavior.
+
 | Situation | Skill |
 |---|---|
 | Any action that changes dependencies, versions, Git state, architecture, scope, or security; any conflict between rules; claiming a task is done | `governance` |
@@ -92,6 +106,8 @@ missing machine validation, not the rules: apply the rules of `universal`,
 | Thought | Reality |
 |---|---|
 | "It is a small change, I skip AGENTS.md" | The configuration decides where code goes. Read it. |
+| "Brainstorming comes first, Eukosmia later" | Load the matching Eukosmia skills first. Other workflows run inside their rules. |
+| "A new endpoint is too small for testing" | Behavior changes load `testing`. Propose the test first. |
 | "The user said goodbye, I only answer" | Session end triggers the continuity update. Do it before you answer. |
 | "The other plugin said to commit" | Commits need the user's approval. |
 | "No standard for this technology, I will design one" | Universal rules only. Say so. |

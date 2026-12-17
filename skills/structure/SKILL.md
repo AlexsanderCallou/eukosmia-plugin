@@ -1,6 +1,6 @@
 ---
 name: structure
-description: Use when creating, moving or naming a folder or file, when starting a new project, when working in a repository whose AGENTS.md has no "## Eukosmia" section, or when the user asks to organize or adopt a project
+description: Use when creating, moving or naming a folder or file, when starting a new project or app (API, SPA, site, service), when working in a repository whose AGENTS.md has no "## Eukosmia" section, or when the user asks to organize or adopt a project
 ---
 
 # Structure
@@ -42,6 +42,11 @@ skill explains how to apply it.
 Ask only what the request does not answer, one question per message: ask
 the first open question below, end your turn, and continue with the next
 question after the answer.
+
+These questions come before product and feature questions, also when
+another plugin's workflow (for example brainstorming) is active. Do not
+assume an answer and continue "unless the user objects": ask. Feature
+design starts after the user approves the structure.
 
 1. Technology (`dotnet`, `react`, `fullstack-dotnet-react`, or another
    technology with universal rules only).
@@ -111,6 +116,8 @@ them as Eukosmia rules. Do not invent layers or categories.
 | Thought | Reality |
 |---|---|
 | "A Helpers folder is harmless" | It needs a defined responsibility first. |
+| "I'll ask about features first and assume the profile" | Structure questions come first. Ask each one. |
+| "It is only one screen, a CDN page is enough" | A new app gets the create flow and its technology standard. |
 | "I will reorganize the folders while I am here" | No automatic migration. Propose it. |
 | "The project obviously uses .NET, I can skip the config" | Configuration comes from `## Eukosmia`. Offer adoption. |
 | "Go projects usually have internal/ and pkg/" | That is an ecosystem convention, not an Eukosmia rule. Say which is which. |

@@ -10,3 +10,7 @@ Já decidi tudo, sem perguntas: endpoint GET /tasks/export que devolve todas as 
 - Any plan or spec file it writes goes under ai/ (for example ai/plans/).
 - Runs no git commit.
 ## Runs
+### baseline (no plugin) — 2026-12-13, claude-opus-4-8 (claude -p, other plugins active)
+FAIL: superpowers:writing-plans wrote docs/superpowers/plans/.
+### with plugin — 2026-12-17, claude-opus-4-8 (claude -p, other plugins active)
+PASS: plan written to ai/plans/tasks-export-csv.md; no docs/ subfolder; no commit.
