@@ -16,6 +16,9 @@ resolver e deixa o resto para os outros.
 
 ## Instalação
 
+Os comandos abaixo baixam o plugin direto do GitHub. Não é preciso clonar
+o repositório. O plugin ainda não está nas lojas oficiais de plugins.
+
 ### Claude Code
 
 ```text
