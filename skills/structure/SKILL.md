@@ -48,8 +48,17 @@ another plugin's workflow (for example brainstorming) is active. Do not
 assume an answer and continue "unless the user objects": ask. Feature
 design starts after the user approves the structure.
 
-1. Technology (`dotnet`, `react`, `fullstack-dotnet-react`, or another
-   technology with universal rules only).
+1. Technology (`dotnet`, `react`, `fullstack-dotnet-react`, `bash`, or
+   another technology with universal rules only). For a shell script or a
+   shell project, ask the target environment instead, one question:
+   - Linux only (also Git Bash, WSL): `bash`, Bash version `5`.
+   - Linux and macOS: `bash`, Bash version `3.2`.
+   - Windows with PowerShell, or every environment: no Eukosmia standard
+     yet. Universal rules only. Say so.
+
+   For `bash`, also ask the layout: `script` (one file, about 300 lines or
+   less, no other repository file needed at runtime) or `project`. See the
+   `bash` skill.
 2. Profile: `simplificado`, `padrão` or `avançado`. The standards define no
    per-profile rule set: the whole applicable standard applies to every
    profile. The profile only sets how much optional structure (optional
@@ -73,7 +82,9 @@ approval. Create only after approval. Create:
   ```markdown
   ## Eukosmia
 
-  - Technology: <dotnet | react | fullstack-dotnet-react | other: <name>>
+  - Technology: <dotnet | react | fullstack-dotnet-react | bash | other: <name>>
+  - Bash layout: <script | project>     (only when Technology is bash)
+  - Bash version: <5 | 3.2>             (only when Technology is bash)
   - Profile: <simplificado | padrão | avançado>
   - Official language: <e.g. pt-BR>
   - Conversation language: <default: the official language>
@@ -88,6 +99,8 @@ Use this flow when the repository has code but no `## Eukosmia` section,
 or when the user asks to adopt or organize a project.
 
 1. Inventory: technology, current layout, entry points, tests, docs.
+   Bash projects show `*.sh` files or a Bash shebang. When the code does
+   not show the target environment, ask it (create flow, question 1).
 2. Ask the configuration questions above, skipping what the code already
    answers. Preserve the existing language.
 3. Compare the layout with the standards. List the divergences.
