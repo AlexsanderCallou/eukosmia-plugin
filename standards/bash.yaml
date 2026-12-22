@@ -1,0 +1,189 @@
+# Eukosmia standard. Fields about automated enforcement describe a future checker; today the agent checks by reading.
+contract_version: 0.1.0
+contract_id: bash
+status: native_pending_operational_validation
+language: en
+scope: Bash projects that automate or configure Linux (machine setup, dotfiles, desktop customization, command-line tools), and Linux plus macOS through the bash3_2 profile. PowerShell and Hybrid (PowerShell plus Bash) projects are out of scope; they get separate standards.
+governance:
+  preserve_existing_layout: true
+  materialize_only_when_needed: true
+  contract_or_enforcement_change_requires_approval: true
+  dependency_or_version_change_requires_approval: true
+  layout_move_requires_approval: true
+  no_silent_exceptions: true
+  branch_selection: The create and adopt flows select the profile from the target environment. Linux only selects bash5. Linux and macOS selects bash3_2; ask before you select it. Windows with PowerShell, or every environment, has no Bash profile.
+profiles:
+  bash5:
+    applies_to: Linux only, including Git Bash and WSL.
+    minimum_version: '5.0'
+    strict_mode: set -euo pipefail plus shopt -s inherit_errexit.
+  bash3_2:
+    applies_to: Linux and macOS. macOS ships Bash 3.2.
+    minimum_version: '3.2'
+    strict_mode: set -euo pipefail. inherit_errexit is not available.
+    forbidden_features:
+      associative_arrays: declare -A (Bash 4.0).
+      mapfile_readarray: mapfile and readarray (Bash 4.0).
+      case_modification: ${var,,}, ${var^^} and variants (Bash 4.0).
+      pipe_both_streams: '|& (Bash 4.0).'
+      append_both_streams: '&>> (Bash 4.0).'
+      globstar: shopt -s globstar (Bash 4.0).
+      case_fallthrough: ';& and ;;& in case (Bash 4.0).'
+      brace_step: '{a..z..2} step in brace expansion (Bash 4.0).'
+      coproc: coproc (Bash 4.0).
+      bashpid: $BASHPID (Bash 4.0).
+      global_declare: declare -g (Bash 4.2).
+      negative_index: ${array[-1]} (Bash 4.3).
+      namerefs: declare -n (Bash 4.3).
+      wait_n: wait -n (Bash 4.3).
+      quote_transform: ${var@Q} and other @ transformations (Bash 4.4).
+      inherit_errexit: shopt -s inherit_errexit (Bash 4.4).
+      epoch_variables: $EPOCHSECONDS and $EPOCHREALTIME (Bash 5.0).
+    pitfalls:
+      empty_array_nounset: Before Bash 4.4, "${array[@]}" of an empty array fails under set -u. Use ${array[@]+"${array[@]}"}.
+layouts:
+  script:
+    applies_when: One file of about 300 lines or less that needs no other repository file at runtime.
+    entrypoint: <name>.sh at the repository root.
+    install: curl piped to bash, or git clone.
+  project:
+    applies_when: More than about 300 lines, or another repository file is needed at runtime (module, data, helper).
+    install: git clone.
+  runtime_dependency: Another repository file read, sourced or executed at runtime. Packages the script installs are not runtime dependencies.
+  move_rule: When a script layout exceeds about 300 lines or gains a runtime dependency, propose the move to the project layout. The move needs approval. Never restructure automatically.
+root:
+  required_directories:
+    script: [tests]
+    project: [bin, lib, tests]
+  conditional_directories:
+    libexec: Project layout only. Internal executables. See source.categories.libexec.
+    share: Project layout only. Data. See source.categories.share.
+    docs: Human documentation. Script layout - create when needed. Project layout - required.
+    ai: AI work environment. Script layout - create when needed. Project layout - required.
+    .github: CI configuration. Create only with approval.
+  required_files:
+    AGENTS.md: AI entry point with the "## Eukosmia" section.
+    README.md: Human entry point.
+    .editorconfig: Editor conventions; shfmt reads its formatting options.
+    .shellcheckrc: Project shellcheck configuration. A disabled check needs a written reason in a comment.
+    .gitattributes: LF line endings for shell files (for example "* text=auto eol=lf").
+    .gitignore: Version control exclusions.
+  conditional_files:
+    LICENSE: Public projects.
+    <name>.sh: Script layout entry point.
+  rule: Do not wrap code in src/. The universal root policy does not apply to the code folders of this standard.
+expansion_modes:
+  closed: Only listed categories.
+  contextual: Purpose-bound subdivisions by domain; no junk drawers.
+source:
+  root_expansion: closed
+  categories:
+    bin:
+      purpose: User entry points. Parse options, load lib modules, call main. No step logic.
+      expansion: closed
+    libexec:
+      purpose: Internal executables run by the project, not by the user. Executable subcommands of a command-line tool (one file per subcommand, for example libexec/<tool>-<subcommand>) and helpers in another language that the project executes.
+      condition: Only for command-line tools with executable subcommands, or for executed helpers in another language. Setup projects keep their steps in lib/.
+      expansion: closed
+    lib:
+      purpose: Modules loaded with source. One responsibility per file.
+      expansion: contextual
+      rule: Flat by default. Create a domain subfolder (for example lib/kde/) only when one subject grows into several files.
+      load_rule: A module only defines functions and constants. It runs nothing when sourced.
+    share:
+      purpose: Data that the project reads, copies or installs - configuration files, themes, templates, icons.
+      expansion: contextual
+      rule: Organize by domain. share/<domain>/ mirrors the lib module that uses it (lib/kde.sh uses share/kde/).
+  other_languages: Place code in another language by its role. Code the project executes goes to libexec/. Code the project only copies or installs (for example a QML/JS plasmoid or a theme) is data and goes to share/<domain>/.
+  dependencies:
+    bin: [lib, libexec, share]
+    libexec: [lib, share]
+    lib: [lib, share]
+    share: []
+    tests: [bin, libexec, lib, share]
+  dependency_rules:
+    - lib modules may source other lib modules. Cycles are not allowed.
+    - lib, libexec and share never use bin. lib never uses libexec.
+    - share holds data only; nothing in share is sourced by the project.
+    - Production code never uses tests.
+tests:
+  root_expansion: closed
+  organization: By verification purpose at the first level of tests/. No suite depends on another suite.
+  categories:
+    unit: lib functions loaded with source; no system change. File per module - tests/unit/<module>.bats mirrors lib/<module>.sh.
+    integration: bin and libexec run for real with an isolated $HOME and fake commands earlier in PATH. File per command - tests/integration/<command>.bats.
+    idempotency: Run twice; the second run changes nothing.
+    system: Conditional. A real run in a disposable container (podman or docker, Fedora or Ubuntu image) when the project changes the system and the change is reproducible in a container. Runs on demand and in CI. Does not cover desktop sessions.
+    support: Not executable on its own. helpers.bash (isolated $HOME, PATH with stubs), stubs/ (fake commands), fixtures/ (os-release files, sample configuration), lib/ (bats libraries).
+  script_layout: The script layout uses the categories it needs; support/ and run are required when tests exist.
+  file_patterns: ['*.bats', helpers.bash]
+  libraries:
+    location: tests/support/lib/
+    members: [bats-support, bats-assert, bats-file]
+    install: Git submodules with pinned versions. Adding or updating a library needs approval.
+  runner:
+    path: tests/run
+    purpose: The single verification command for the agent and CI. Runs bash -n, shellcheck, shfmt -d and bats on the whole tests tree.
+  constraints:
+    - Every test runs with an isolated $HOME and never changes the real machine, except tests/system inside a container.
+    - A shell function with the name of a command shadows its stub. Unset such functions in tests that rely on the stub.
+    - Each test uses its own stub directory and temporary directory.
+    - Apply the seven foundations of the testing skill. This standard does not repeat them.
+quality:
+  tools:
+    static_analysis: shellcheck with no warnings.
+    formatting: shfmt in check mode (shfmt -d), configured by .editorconfig.
+    syntax: bash -n.
+  code:
+    - 'Shebang: #!/usr/bin/env bash.'
+    - A main function when the script has at least one other function.
+    - A source guard, so the file can be loaded with source without running main ([[ "${BASH_SOURCE[0]}" == "$0" ]] && main "$@").
+    - local for every function variable.
+    - No eval.
+    - Quote every variable expansion.
+    - A header comment for every function that is not short and obvious.
+  names:
+    functions_and_locals: snake_case.
+    constants_and_exports: UPPER_CASE.
+  errors:
+    strict_mode: Use the strict mode of the selected profile at the top of every entry point.
+    rule: Strict mode is a safety net, not the error strategy. errexit does not apply inside command substitution without inherit_errexit, after local or export assignments, in process substitution, or in a function called in a condition.
+    critical_steps: Install, overwrite and sudo steps check the result explicitly and stop with a clear message.
+  version_guard: The entry point stops with a clear message when BASH_VERSINFO is below the minimum version of the selected profile.
+safe_behavior:
+  applies_to: Scripts that change the system.
+  modes:
+    plan: Show what would change. Change nothing.
+    apply: Make the changes.
+    default_mode: plan
+  rules:
+    - Idempotent reruns. Check the current state before a change; report steps that are already done.
+    - Write a *.bak-<timestamp> backup before you overwrite an existing file.
+    - Use sudo only in the step that needs it, and declare it. Never run the whole script as root.
+    - No secrets in the repository. Secrets live outside it, in a file with mode 600.
+    - Use XDG paths (XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_STATE_HOME with their defaults).
+    - Detect the distribution from /etc/os-release.
+    - Never force a reboot or a logout. Tell the user what to restart.
+    - Provide a non-interactive mode that uses the defaults, for tests and CI.
+quality_policy:
+  contract_id: quality
+  profile: bash
+eukosmia:
+  structure: Universal engine reads the contract and scans tracked and untracked paths.
+  selected_tooling:
+    static_analysis: shellcheck
+    formatting: shfmt in check mode (shfmt -d)
+    syntax: bash -n
+    unit_and_integration: bats-core with bats-support, bats-assert and bats-file
+    system: podman or docker with a disposable container
+  limitations:
+    - No tool installation or version authorization is implied by selection.
+    - Eukosmia has no automated checker; the agent checks this contract by reading.
+references:
+  - https://google.github.io/styleguide/shellguide.html
+  - https://refspecs.linuxfoundation.org/FHS_3.0/fhs/ch04s07.html
+  - https://mywiki.wooledge.org/BashFAQ/105
+  - https://bats-core.readthedocs.io/en/stable/writing-tests.html
+  - https://www.shellcheck.net/wiki/
+  - https://man.archlinux.org/man/shfmt.1.en
+  - https://specifications.freedesktop.org/basedir-spec/latest/

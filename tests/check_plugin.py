@@ -29,6 +29,7 @@ SKILL_IDS = (
     "dotnet",
     "react",
     "fullstack-dotnet-react",
+    "bash",
 )
 
 MANIFESTS = (
@@ -99,7 +100,22 @@ def check_skills(findings: list[str]) -> None:
                 findings.append(f"{rel}: skill.unknown-reference: `{ref}`")
 
 
+TECH_STANDARDS = ("dotnet", "react", "fullstack-dotnet-react", "bash")
+
+
 def check_standards(findings: list[str]) -> None:
+    for tech in TECH_STANDARDS:
+        path = ROOT / "standards" / f"{tech}.yaml"
+        rel = path.relative_to(ROOT).as_posix()
+        if not path.is_file():
+            findings.append(f"{rel}: standard.missing: no standard for {tech}")
+            continue
+        try:
+            data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        except yaml.YAMLError:
+            continue  # reported below as standard.yaml-invalid
+        if isinstance(data, dict) and data.get("contract_id") != tech:
+            findings.append(f"{rel}: standard.contract-id: {data.get('contract_id')!r} != {tech!r}")
     for path in sorted((ROOT / "standards").glob("*.yaml")):
         rel = path.relative_to(ROOT).as_posix()
         try:
@@ -120,7 +136,7 @@ def check_hooks(findings: list[str]) -> None:
 
 LEGACY_REF = re.compile(
     r"spec §|\(spec\b|\bA0[0-9]\b|\bA1[0-9]\b|ENGENHARIA|contrato-estrutural"
-    r"|baseline 0\.50|specification baseline|fundamento [0-9]"
+    r"|baseline 0\.50|specification baseline|master specification|fundamento [0-9]"
 )
 LEGACY_SCAN = ("AGENTS.md", "README.md", "agents", "hooks", "skills", "standards", "tests/scenarios")
 LEGACY_SUFFIXES = (".md", ".yaml", ".sh", ".cmd", "")

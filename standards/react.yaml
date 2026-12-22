@@ -27,7 +27,7 @@ profiles:
 root:
   universal_directories: [src, tests, docs, ai]
   universal_files: [AGENTS.md, README.md]
-  universal_auxiliary_policy: Refer to the master specification; do not redefine universal categories.
+  universal_auxiliary_policy: Refer to standards/universal.yaml; do not redefine universal categories.
   required_spa_files:
     package.json: Package manifest and scripts.
     package-lock.json: Reproducible npm dependency resolution; use one lockfile only.
