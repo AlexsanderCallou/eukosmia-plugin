@@ -73,6 +73,7 @@ estrutura.
 | `dotnet` | Projeto .NET |
 | `react` | Projeto React com TypeScript |
 | `fullstack-dotnet-react` | API .NET com frontend React |
+| `bash` | Scripts e projetos Bash para Linux (e Linux + macOS) |
 
 No Claude Code, o plugin também traz o agente `eukosmia`, para tarefas
 delegadas e revisões independentes.
@@ -82,7 +83,10 @@ delegadas e revisões independentes.
 Padrões de estrutura em `standards/`:
 
 - `universal.yaml`: vale para qualquer projeto;
-- `dotnet.yaml`, `react.yaml` e `fullstack-dotnet-react.yaml`.
+- `dotnet.yaml`, `react.yaml` e `fullstack-dotnet-react.yaml`;
+- `bash.yaml`: scripts e projetos Bash. O ambiente alvo escolhe o perfil
+  (só Linux: Bash 5; Linux + macOS: Bash 3.2). Projetos PowerShell e
+  híbridos ainda não têm padrão.
 
 Outras tecnologias recebem só as regras universais. O agente avisa e não
 inventa um padrão.

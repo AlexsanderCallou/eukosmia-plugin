@@ -7,7 +7,7 @@
       "name": "eukosmia",
       "source": "./",
       "description": "Software engineering specialist for AI agents: governance guardrails, project structure, code quality, testing, documentation and continuity, with .NET, React and Full Stack standards.",
-      "version": "0.1.0"
+      "version": "0.2.0"
     }
   ]
 }

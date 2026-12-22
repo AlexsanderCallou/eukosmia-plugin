@@ -1,6 +1,6 @@
 {
   "name": "eukosmia",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Software engineering specialist for AI agents: governance guardrails, project structure, code quality, testing, documentation and continuity, with .NET, React and Full Stack standards.",
   "author": { "name": "Alexsander Callou", "url": "https://github.com/AlexsanderCallou" },
   "homepage": "https://github.com/AlexsanderCallou/eukosmia-plugin",
