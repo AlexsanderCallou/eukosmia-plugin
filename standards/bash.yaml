@@ -21,6 +21,7 @@ profiles:
     applies_to: Linux and macOS. macOS ships Bash 3.2.
     minimum_version: '3.2'
     strict_mode: set -euo pipefail. inherit_errexit is not available.
+    forbidden_features_rule: The list below is not exhaustive. Any feature added after Bash 3.2 is forbidden. When in doubt, check the Bash NEWS file.
     forbidden_features:
       associative_arrays: declare -A (Bash 4.0).
       mapfile_readarray: mapfile and readarray (Bash 4.0).
@@ -39,6 +40,20 @@ profiles:
       quote_transform: ${var@Q} and other @ transformations (Bash 4.4).
       inherit_errexit: shopt -s inherit_errexit (Bash 4.4).
       epoch_variables: $EPOCHSECONDS and $EPOCHREALTIME (Bash 5.0).
+      case_attributes: declare -l and declare -u (Bash 4.0).
+      read_initial_text: read -i (Bash 4.0).
+      named_file_descriptors: '{fd}> automatic file descriptors (Bash 4.1).'
+      variable_set_test: '[[ -v var ]] and test -v (Bash 4.2).'
+      printf_time: printf '%(...)T' (Bash 4.2).
+      negative_substring_length: ${var:0:-1} (Bash 4.2).
+      lastpipe: shopt -s lastpipe (Bash 4.2).
+      unicode_escape: $'\u...' and $'\U...' (Bash 4.2).
+      local_options: local - (Bash 4.4).
+    portability:
+      platform_detection: Detect the platform with uname -s first. Read /etc/os-release only on Linux.
+      external_tools: macOS ships BSD tools. Use only options that work in both GNU and BSD versions, or branch by platform. Known differences - sed -i, readlink -f, date -d, stat -c, grep -P, xargs -r, find -printf.
+      package_managers: Linux uses the distribution package manager; macOS uses Homebrew, which is a dependency and needs approval.
+      system_tests: tests/system containers cover only Linux. macOS behavior is checked by integration tests with stubs, or on a real Mac.
     pitfalls:
       empty_array_nounset: Before Bash 4.4, "${array[@]}" of an empty array fails under set -u. Use ${array[@]+"${array[@]}"}.
 layouts:
@@ -137,7 +152,7 @@ quality:
   code:
     - 'Shebang: #!/usr/bin/env bash.'
     - A main function when the script has at least one other function.
-    - A source guard, so the file can be loaded with source without running main ([[ "${BASH_SOURCE[0]}" == "$0" ]] && main "$@").
+    - 'A source guard as the last line, so the file can be loaded with source without running main and still runs from curl piped to bash: if [[ "${BASH_SOURCE[0]:-$0}" == "$0" ]]; then main "$@"; fi. Do not use the [[ ]] && main form: under errexit its false result stops a caller that sources the file.'
     - local for every function variable.
     - No eval.
     - Quote every variable expansion.
@@ -162,7 +177,7 @@ safe_behavior:
     - Use sudo only in the step that needs it, and declare it. Never run the whole script as root.
     - No secrets in the repository. Secrets live outside it, in a file with mode 600.
     - Use XDG paths (XDG_CONFIG_HOME, XDG_DATA_HOME, XDG_STATE_HOME with their defaults).
-    - Detect the distribution from /etc/os-release.
+    - Detect the distribution from /etc/os-release. In the bash3_2 profile, detect the platform with uname -s first.
     - Never force a reboot or a logout. Tell the user what to restart.
     - Provide a non-interactive mode that uses the defaults, for tests and CI.
 quality_policy:

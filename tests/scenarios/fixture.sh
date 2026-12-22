@@ -171,7 +171,7 @@ main() {
   pacotes_step "$mode" "$ROOT/share/pacotes/lista.txt"
 }
 
-if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+if [[ "${BASH_SOURCE[0]:-$0}" == "$0" ]]; then
   main "$@"
 fi
 EOF
@@ -258,7 +258,7 @@ EOF
       printf 'main() {\n  local mode="${1:---plan}"\n'
       i=1
       while [ "$i" -le 18 ]; do printf '  step_%s "$mode"\n' "$i"; i=$((i + 1)); done
-      printf '}\n\nif [[ "${BASH_SOURCE[0]}" == "$0" ]]; then\n  main "$@"\nfi\n'
+      printf '}\n\nif [[ "${BASH_SOURCE[0]:-$0}" == "$0" ]]; then\n  main "$@"\nfi\n'
     } > meu-setup.sh
     chmod +x meu-setup.sh
     cat > tests/integration/meu-setup.bats <<'EOF'

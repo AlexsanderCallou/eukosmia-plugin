@@ -52,13 +52,13 @@ design starts after the user approves the structure.
    another technology with universal rules only). For a shell script or a
    shell project, ask the target environment instead, one question:
    - Linux only (also Git Bash, WSL): `bash`, Bash version `5`.
-   - Linux and macOS: `bash`, Bash version `3.2`.
+   - Linux and macOS: `bash`, Bash version `3.2`. When the request
+     mentions macOS, confirm this target before you select it.
    - Windows with PowerShell, or every environment: no Eukosmia standard
      yet. Universal rules only. Say so.
 
-   For `bash`, also ask the layout: `script` (one file, about 300 lines or
-   less, no other repository file needed at runtime) or `project`. See the
-   `bash` skill.
+   For `bash`, also ask the layout (`script` or `project`, defined in
+   `layouts` of `standards/bash.yaml`). See the `bash` skill.
 2. Profile: `simplificado`, `padrão` or `avançado`. The standards define no
    per-profile rule set: the whole applicable standard applies to every
    profile. The profile only sets how much optional structure (optional

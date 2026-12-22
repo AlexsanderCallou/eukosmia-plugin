@@ -11,19 +11,10 @@ that automate or configure Linux, and Linux plus macOS.
 
 ## Branches and configuration
 
-The target environment selects the branch. The set of branches is fixed.
-
-| Target | Result |
-|---|---|
-| Linux only (also Git Bash, WSL) | `bash` standard, profile `bash5` |
-| Linux and macOS | `bash` standard, profile `bash3_2` |
-| Windows with PowerShell | No Eukosmia standard yet. Universal rules only. Say so. |
-| Every environment (PowerShell plus Bash) | No Eukosmia standard yet. Universal rules only. Say so. |
-
-- When a request mentions macOS, ask before you select `bash3_2`. Never
-  assume it.
-- The `## Eukosmia` section records `Bash layout` (`script` or `project`)
-  and `Bash version` (`5` or `3.2`). See the `structure` skill.
+- The `structure` skill selects the branch from the target environment
+  (create flow, question 1). `bash5` serves Linux only; `bash3_2` serves
+  Linux and macOS.
+- The `## Eukosmia` section records `Bash layout` and `Bash version`.
 
 ## A new script
 
@@ -39,15 +30,12 @@ an exemption.
 
 ## Layouts
 
-- `script`: one file at the root, about 300 lines or less, no other
-  repository file needed at runtime. Installs with `curl | bash` or
-  `git clone`.
-- `project`: `bin/`, `lib/`, `share/` and `tests/` at the root, no `src/`.
-  Installs with `git clone`.
-- Packages the script installs are not runtime dependencies.
-- When a script exceeds about 300 lines or gains a runtime dependency,
-  propose the move to `project`. The move is an architectural change
-  (`governance`). Never restructure on your own.
+- `layouts` in the standard defines `script` and `project`, their install
+  method and the move rule. `root` lists the folders of each layout.
+- When a script layout is near or above its size limit, or the change adds a
+  runtime dependency, propose the move to `project` before you add code. The
+  move is an architectural change (`governance`). Never restructure on your
+  own.
 
 ## How to read the standard
 
@@ -79,8 +67,10 @@ an exemption.
 - Use the strict mode of the profile. Strict mode is a safety net: check
   install, overwrite and `sudo` steps explicitly and stop with a clear
   message.
-- In the `bash3_2` profile, check every construct against
-  `profiles.bash3_2.forbidden_features` before you write it.
+- In the `bash3_2` profile, any feature added after Bash 3.2 is forbidden.
+  `profiles.bash3_2.forbidden_features` names the common ones; it is not
+  exhaustive. Follow `profiles.bash3_2.portability` for macOS tools and
+  platform detection.
 - shellcheck with no warnings and `shfmt -d` clean before you claim done.
 
 ## Scripts that change the system
