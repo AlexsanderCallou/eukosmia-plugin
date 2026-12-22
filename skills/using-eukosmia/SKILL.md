@@ -44,7 +44,7 @@ another plugin (for example brainstorming or planning). Small tasks are not
 an exception. These cases are often missed:
 
 - A request to create a project or an app (an API, a SPA, a site, a
-  screen), in a directory without the `## Eukosmia` section, loads
+  screen, a shell script), in a directory without the `## Eukosmia` section, loads
   `structure` (create flow) first. This also applies when the request names
   the technology or asks for a single screen.
 - Your first message in a session loads `communication`, also for a
@@ -63,6 +63,7 @@ an exception. These cases are often missed:
 | Every message to the user; text written for other AIs | `communication` |
 | The configured technology is `dotnet` | `dotnet` |
 | The configured technology is `react` | `react` |
+| The configured technology is `bash` | `bash` |
 | The configured technology is `fullstack-dotnet-react` | `fullstack-dotnet-react` (it loads `dotnet` and `react` for their paths) |
 
 A technology without an Eukosmia standard gets the universal rules only
@@ -91,7 +92,8 @@ possible, and state what you did.
 ## Standards
 
 The structure standards are in this plugin's `standards/` directory:
-`universal.yaml`, `dotnet.yaml`, `react.yaml`, `fullstack-dotnet-react.yaml`.
+`universal.yaml`, `dotnet.yaml`, `react.yaml`, `fullstack-dotnet-react.yaml`,
+`bash.yaml`.
 `quality.yaml` is reference only. No automated checker exists yet. You check
 conformance by reading the standards. Never claim that an automated check
 ran.
@@ -99,7 +101,7 @@ ran.
 Some standards carry a `status` such as "pending operational validation" or
 call themselves a "draft" of an executable schema. That status describes the
 missing machine validation, not the rules: apply the rules of `universal`,
-`dotnet`, `react` and `fullstack-dotnet-react` as binding.
+`dotnet`, `react`, `fullstack-dotnet-react` and `bash` as binding.
 
 ## Red flags
 
