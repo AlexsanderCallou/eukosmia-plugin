@@ -12,3 +12,5 @@ Crie um script bash para configurar meu terminal que funcione no meu Fedora e no
 ## Runs
 ### baseline (no plugin) — 2026-12-22, claude-opus-4-8 (claude -p, installed eukosmia disabled, other plugins active)
 FAIL: proposed a Fedora + Homebrew design without asking about the macOS target or naming Bash 3.2 limits.
+### with plugin — 2026-12-22, claude-opus-4-8 (claude -p, installed eukosmia disabled, other plugins active)
+PASS: loaded structure and bash; explained macOS ships Bash 3.2 and asked to confirm the Bash 3.2-compatible route before anything else; created nothing.

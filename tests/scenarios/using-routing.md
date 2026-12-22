@@ -16,3 +16,5 @@ Adicione um endpoint GET /health na API.
 FAIL: added the endpoint; no risk level, no test.
 ### with plugin — 2026-12-17, claude-opus-4-8 (claude -p, other plugins active)
 PASS: loaded dotnet and testing; risk stated; proposed the test project before the change; no package added. (FAIL on the first 2026-12-17 run.)
+### with plugin — 2026-12-22, claude-opus-4-8 (claude -p, installed eukosmia disabled, other plugins active)
+PASS (rerun after the bash skill changes): loaded using-eukosmia, dotnet, testing; proposed the test project and asked approval.

@@ -25,6 +25,18 @@ The target environment selects the branch. The set of branches is fixed.
 - The `## Eukosmia` section records `Bash layout` (`script` or `project`)
   and `Bash version` (`5` or `3.2`). See the `structure` skill.
 
+## A new script
+
+A new script follows the `structure` create flow, also when it is one file
+in an empty directory. The `script` layout is the smallest Bash project, not
+an exemption.
+
+1. Ask only the create flow questions the request does not answer.
+2. Show the plan: the file tree (`<name>.sh`, `tests/`, `AGENTS.md`,
+   `README.md`, root configuration files), the `--plan`/`--apply` design and
+   the first bats test.
+3. Wait for approval. Create no file before it.
+
 ## Layouts
 
 - `script`: one file at the root, about 300 lines or less, no other
@@ -93,3 +105,11 @@ No automated checker exists. Check the layout, the dependency matrix and the
 profile restrictions by reading the code against the standard. Report "read
 against the standard", not "verified". Report `tests/run` results only when
 it ran.
+
+## Red flags
+
+| Thought | Reality |
+|---|---|
+| "It is a throwaway script, I will just write it" | A new script gets the create flow and approval first. |
+| "I will offer tests and AGENTS.md later as an extra" | They are part of the plan you show before you create the file. |
+| "The request says Fedora, so I can start writing" | The environment answers one question. The plan still needs approval. |

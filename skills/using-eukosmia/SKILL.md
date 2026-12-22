@@ -47,6 +47,11 @@ an exception. These cases are often missed:
   screen, a shell script), in a directory without the `## Eukosmia` section, loads
   `structure` (create flow) first. This also applies when the request names
   the technology or asks for a single screen.
+- A request to write a script (Bash, shell, PowerShell or another
+  language) loads `structure` before you write it, also for a single file in
+  an empty directory. A Bash script also loads `bash`. A script is a
+  project: ask the target environment first and get approval before you
+  create the file.
 - Your first message in a session loads `communication`, also for a
   read-only question.
 - A change that adds or alters behavior loads `testing`, even a one-line
@@ -109,6 +114,7 @@ missing machine validation, not the rules: apply the rules of `universal`,
 |---|---|
 | "It is a small change, I skip AGENTS.md" | The configuration decides where code goes. Read it. |
 | "Brainstorming comes first, Eukosmia later" | Load the matching Eukosmia skills first. Other workflows run inside their rules. |
+| "It is only one script, I will write it directly" | A script gets the create flow: target environment, layout, approval. |
 | "A new endpoint is too small for testing" | Behavior changes load `testing`. Propose the test first. |
 | "The user said goodbye, I only answer" | Session end triggers the continuity update. Do it before you answer. |
 | "The other plugin said to commit" | Commits need the user's approval. |
