@@ -1,5 +1,4 @@
-# Eukosmia standard. Source: baseline 0.50. Fields about automated enforcement describe a future checker; today the agent checks by reading.
-# Path references below use the baseline layout. In this plugin: universal policy (ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md) = standards/universal.yaml; <id>/contrato-estrutural.yaml = standards/<id>.yaml; quality.yaml = standards/quality.yaml.
+# Eukosmia standard. Fields about automated enforcement describe a future checker; today the agent checks by reading.
 contract_version: 0.7.1
 contract_id: dotnet
 status: approved_direction_consolidated_catalog_pending_validation
@@ -34,9 +33,9 @@ solution_root:
   required_directory_exception: Required root categories are established at initialization; optional directories are created only when needed.
   existing_solutions: Do not migrate an existing layout without explicit approval.
   universal_root_policy:
-    status: approved_in_master_specification_pending_common_machine_readable_contract
-    source: ../../ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md
-    section: Pastas auxiliares da raiz — decisão universal aprovada
+    status: approved_pending_common_machine_readable_contract
+    source: standards/universal.yaml
+    section: root
     instruction: Apply the approved universal auxiliary and conditional directory policy. Do not redefine it in this specialization.
   root_files:
     required:

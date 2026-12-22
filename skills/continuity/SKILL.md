@@ -5,7 +5,7 @@ description: Use when a session starts, when the user ends a session or a task (
 
 # Continuity
 
-This skill is the source of Eukosmia's memory and continuity rules (spec §8).
+This skill is the source of Eukosmia's memory and continuity rules.
 
 ## Memory mode
 

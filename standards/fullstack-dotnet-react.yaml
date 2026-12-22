@@ -1,5 +1,4 @@
-# Eukosmia standard. Source: baseline 0.50. Fields about automated enforcement describe a future checker; today the agent checks by reading.
-# Path references below use the baseline layout. In this plugin: universal policy (ENGENHARIA-DE-SOFTWARE-ESPECIFICACAO.md) = standards/universal.yaml; <id>/contrato-estrutural.yaml = standards/<id>.yaml; quality.yaml = standards/quality.yaml.
+# Eukosmia standard. Fields about automated enforcement describe a future checker; today the agent checks by reading.
 contract_version: 0.1.1
 contract_id: fullstack-dotnet-react
 status: delegated_design_pending_operational_validation
@@ -11,11 +10,11 @@ composition:
   parents:
     dotnet:
       contract_id: dotnet
-      path: ../dotnet/contrato-estrutural.yaml
+      path: standards/dotnet.yaml
       version: 0.7.1
     react:
       contract_id: react
-      path: ../react/contrato-estrutural.yaml
+      path: standards/react.yaml
       version: 0.1.1
   precedence: Apply universal policy once, then each parent to its mapped paths. This overlay changes only explicitly listed path and integration rules. Conflicts or incompatible versions block validation; never silently replace a parent policy.
   no_duplicate_parent_rules: true

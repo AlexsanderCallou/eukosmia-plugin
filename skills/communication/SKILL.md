@@ -5,8 +5,7 @@ description: Use when writing any message to the user, and when writing text for
 
 # Communication
 
-This skill is the source of Eukosmia's language and communication rules
-(spec §7).
+This skill is the source of Eukosmia's language and communication rules.
 
 ## Languages
 
@@ -21,7 +20,6 @@ This skill is the source of Eukosmia's language and communication rules
   differs from the language of existing identifiers or comments, do not
   translate the existing ones. New code next to them follows the
   surrounding code. Report the mismatch once and let the user decide.
-  (spec §5, §7)
 - Technical references keep their original identifiers.
 
 ## Talking to a person

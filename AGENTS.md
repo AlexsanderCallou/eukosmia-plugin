@@ -35,10 +35,8 @@ except the session-start hook and the test scripts.
 - **Language.** Skills, standards, agents and this file use controlled
   technical English: short sentences, one instruction per sentence, defined
   terms used consistently. `README.md` is in Brazilian Portuguese.
-- **Standards.** `dotnet.yaml`, `react.yaml` and `fullstack-dotnet-react.yaml`
-  are copies of the specification baseline. Change them only with the
-  maintainer's approval. Keep the header comments that state the source and
-  the path mapping.
+- **Standards.** The standards in `standards/` are maintained in this
+  repository. Change them only with the maintainer's approval.
 - **Version.** The version in `.claude-plugin/plugin.json`,
   `.claude-plugin/marketplace.json` and `.codex-plugin/plugin.json` must
   match. Version changes need the maintainer's approval.

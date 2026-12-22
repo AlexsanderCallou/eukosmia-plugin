@@ -19,7 +19,7 @@ skill explains how to apply it.
    technology standard if one applies.
 3. Find the category the new file or folder belongs to. Put it there.
 
-## Rules (spec §10, universal.yaml)
+## Rules (universal.yaml)
 
 - Expansion inside a declared category is autonomous: new files, modules,
   domains and subfolders that the standard's expansion rule allows.
@@ -56,9 +56,9 @@ design starts after the user approves the structure.
    categories, an extracted stage) and process ceremony you propose. It
    never removes mandatory checks. Start every new project at the
    standard's initial stage; moving to an expanded stage is an
-   architectural change (`governance`). (spec §4, A09/A13)
+   architectural change (`governance`).
 3. Official language of the project (identifiers, comments, human docs) and
-   conversation language (default: the official language). (spec §7)
+   conversation language (default: the official language).
 4. Memory mode: ai-memory or the fallback. See the `continuity` skill.
 
 Then show the planned tree, derived from the standards, and wait for
@@ -89,7 +89,7 @@ or when the user asks to adopt or organize a project.
 
 1. Inventory: technology, current layout, entry points, tests, docs.
 2. Ask the configuration questions above, skipping what the code already
-   answers. Preserve the existing language. (spec §7)
+   answers. Preserve the existing language.
 3. Compare the layout with the standards. List the divergences.
 4. Propose a baseline: accept the current divergences as known, and list
    optional corrections with their impact. Get approval.

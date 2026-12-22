@@ -5,7 +5,7 @@ description: Use when writing or updating architecture documentation, C4 diagram
 
 # Documentation
 
-This skill is the source of Eukosmia's documentation rules (spec §9). It
+This skill is the source of Eukosmia's documentation rules. It
 decides where every document goes.
 
 ## Two audiences, two places

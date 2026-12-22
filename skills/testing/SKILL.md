@@ -5,13 +5,13 @@ description: Use when changing behavior, fixing a bug, adding a feature, or crea
 
 # Testing
 
-This skill is the source of Eukosmia's testing rules: spec §6 and its seven
-fundamentals. Tests are the mechanism that contains AI errors and
+This skill is the source of Eukosmia's testing rules, including the seven
+foundations. Tests are the mechanism that contains AI errors and
 regressions. Maximize the ability to detect defects and the confidence
 they give, at the lowest justifiable total cost (tokens, compute, run time,
 maintenance). Test count and coverage alone do not define quality.
 
-## Before any relevant change: classify the risk (fundamento 5)
+## Before any relevant change: classify the risk (foundation 5)
 
 Classify the change as **baixo**, **moderado**, **alto** or **crítico**.
 Consider business impact, propagation, complexity, security, integrity,
@@ -29,7 +29,7 @@ You may raise the rigor. Lowering an established crítico level, or going
 over an approved budget, needs approval (`governance`). When uncertain,
 classify conservatively or ask. No level removes a mandatory check.
 
-## The cycle (fundamento 2, TDD adapted to AI)
+## The cycle (foundation 2, TDD adapted to AI)
 
 TDD is mandatory for testable behavior changes: new rules, algorithms,
 calculations, features, authorization and permissions, behavioral bug
@@ -39,7 +39,7 @@ example a displayed state or a validation message). Documentation needs no TDD. 
 exception needs a technical reason and an alternative validation.
 
 1. **SPECIFICATION:** state the expected behavior from an independent
-   source (fundamento 1).
+   source (foundation 1).
 2. **RED:** write the test; run it; see it fail for the expected reason.
    A compile error is not a behavioral RED.
 3. **GREEN:** implement the behavior. No solution that only fits the
@@ -62,7 +62,7 @@ project or test framework:
    needs. The framework is a dependency: ask for approval in the same
    message, together with the planned test, the risk level, the
    property-based testing decision and the planned independent review
-   (A01) (`governance`).
+   (`governance`).
 3. After approval, run the cycle normally.
 4. If the user declines or tells you to go ahead without tests, implement,
    report the status as "implemented, not tested", and record the missing
@@ -104,7 +104,7 @@ project or test framework:
    feature, the applicable regression suite at delivery.
 7. **Independent verification.** See below.
 
-## Independent review of tests (fundamento 7, A01)
+## Independent review of tests (foundation 7)
 
 Every relevant creation, change or removal of tests needs a semantic review
 in an isolated context before completion.

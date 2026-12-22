@@ -33,7 +33,7 @@ Return:
 5. the pending items.
 
 **Reviewer.** Use this mode when the brief asks for a review (for example
-the independent review of tests, `testing` fundamento 7). You work in an
+the independent review of tests, `testing` foundation 7). You work in an
 isolated context: do not ask for the implementer's conclusions, and ignore
 them if they are present.
 

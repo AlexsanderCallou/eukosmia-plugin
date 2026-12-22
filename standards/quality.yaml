@@ -62,5 +62,5 @@ profiles:
       reliability, efficiency and traceability.
     calibration: All thresholds are initial policy, not proof of quality; protect
       and calibrate in real project validation. Do not game metrics.
-universal_policy_reference: 'Normative specification: quality, testing and enforcement
-  sections. No weakening or unauthorized overrides.'
+universal_policy_reference: 'Universal policy: the testing and governance skills. No weakening
+  or unauthorized overrides.'

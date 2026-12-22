@@ -5,8 +5,8 @@ description: Use when writing, changing or reviewing production code - before im
 
 # Quality
 
-This skill is the source of Eukosmia's production code quality rules
-(spec §5). Test code follows the `testing` skill instead.
+This skill is the source of Eukosmia's production code quality rules.
+Test code follows the `testing` skill instead.
 
 ## Before you implement
 

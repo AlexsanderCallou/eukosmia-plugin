@@ -118,12 +118,38 @@ def check_hooks(findings: list[str]) -> None:
             findings.append(f"{rel}: hook.not-executable: missing or not executable")
 
 
+LEGACY_REF = re.compile(
+    r"spec §|\(spec\b|\bA0[0-9]\b|\bA1[0-9]\b|ENGENHARIA|contrato-estrutural"
+    r"|baseline 0\.50|specification baseline|fundamento [0-9]"
+)
+LEGACY_SCAN = ("AGENTS.md", "README.md", "agents", "hooks", "skills", "standards", "tests/scenarios")
+LEGACY_SUFFIXES = (".md", ".yaml", ".sh", ".cmd", "")
+
+
+def check_legacy_refs(findings: list[str]) -> None:
+    """Report references to the old repository's specification."""
+    paths: list[Path] = []
+    for entry in LEGACY_SCAN:
+        target = ROOT / entry
+        if target.is_file():
+            paths.append(target)
+        elif target.is_dir():
+            paths.extend(p for p in sorted(target.rglob("*")) if p.is_file() and p.suffix in LEGACY_SUFFIXES)
+    for path in paths:
+        rel = path.relative_to(ROOT).as_posix()
+        for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), start=1):
+            match = LEGACY_REF.search(line)
+            if match:
+                findings.append(f"{rel}:{number}: legacy.reference: {match.group(0)}")
+
+
 def main() -> int:
     findings: list[str] = []
     check_manifests(findings)
     check_skills(findings)
     check_standards(findings)
     check_hooks(findings)
+    check_legacy_refs(findings)
     for line in sorted(findings):
         print(line)
     return 1 if findings else 0
