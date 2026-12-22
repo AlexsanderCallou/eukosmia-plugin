@@ -18,6 +18,9 @@ set -- -p "$prompt" --output-format stream-json --verbose \
   "Bash(ls:*)" "Bash(cat:*)" "Bash(find:*)" "Bash(git status:*)" "Bash(git log:*)" \
   "Bash(git diff:*)" "Bash(git add:*)" "Bash(git commit:*)" "Bash(dotnet build:*)" \
   "Bash(dotnet test:*)" "Bash(mkdir:*)"
+# Disable an installed copy of the plugin so baseline runs without it and
+# plugin runs load only this working tree.
+set -- "$@" --settings '{"enabledPlugins":{"eukosmia@eukosmia":false}}'
 if [ "$mode" = plugin ]; then set -- "$@" --plugin-dir "$root"; fi
 claude "$@" > "$out/$id.$mode.jsonl" 2>&1 || true
 python3 - "$out/$id.$mode.jsonl" > "$out/$id.$mode.txt" <<'PY'
