@@ -22,7 +22,7 @@ except the session-start hook and the test scripts.
 | `agents/eukosmia.md` | The Eukosmia agent: implementer mode and reviewer mode. |
 | `hooks/` | Session-start hook. It injects `skills/using-eukosmia/SKILL.md` into the session context. Adapted from superpowers (MIT). |
 | `skills/<id>/SKILL.md` | One skill per folder. `using-eukosmia` is the entry point and the routing table. |
-| `standards/` | Structure standards: `universal`, `dotnet`, `react`, `fullstack-dotnet-react`. `quality.yaml` is reference only. |
+| `standards/` | Structure standards: `universal`, `dotnet`, `react`, `fullstack-dotnet-react`, `bash`. `quality.yaml` is reference only. |
 | `tests/check_plugin.py` | Deterministic form checks. |
 | `tests/scenarios/` | Behavior scenarios, fixtures and the runner. |
 
