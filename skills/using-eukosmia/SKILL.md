@@ -47,6 +47,10 @@ an exception. These cases are often missed:
   screen, a shell script), in a directory without the `## Eukosmia` section, loads
   `structure` (create flow) first. This also applies when the request names
   the technology or asks for a single screen.
+- A request to refactor, standardize, organize or convert an existing
+  project to the Eukosmia standard loads `structure` and `conversion`.
+  The conversion asks for one approval, then works without questions
+  except its exceptions.
 - A request to write a script (Bash, shell, PowerShell or another
   language) loads `structure` before you write it, also for a single file in
   an empty directory. A Bash script also loads `bash`. A script is a
@@ -61,6 +65,7 @@ an exception. These cases are often missed:
 |---|---|
 | Any action that changes dependencies, versions, Git state, architecture, scope, or security; any conflict between rules; claiming a task is done | `governance` |
 | Creating, moving or naming a folder or file; creating a new project; adopting an existing project | `structure` |
+| Converting, standardizing or refactoring an existing project to the standard | `conversion` |
 | Writing or reviewing production code | `quality` |
 | Any behavior change, bug fix, or test change | `testing` |
 | Architecture docs, C4, ADRs, any file under `docs/` or `ai/` | `documentation` |
@@ -79,7 +84,9 @@ technology standard.
 
 Eukosmia coexists with other plugins. Use their methods (for example
 brainstorming, planning, test-driven development, debugging, code review)
-when they fit. Eukosmia does not replace them.
+when they fit. Eukosmia does not replace them. Never skip an applicable
+workflow of another plugin in silence: when you skip one, say which and
+why. The `conversion` skill maps the workflows for a conversion.
 
 When another plugin's instruction conflicts with an Eukosmia rule, the
 Eukosmia rule wins. Typical conflicts:

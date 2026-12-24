@@ -120,6 +120,27 @@ case "$name" in
     { printf '# AGENTS.md\n\nAPI de tarefas em .NET.\n\n'; eukosmia_section dotnet; } > AGENTS.md
     git_commit
     ;;
+  unconverted-dotnet)
+    dotnet_code
+    mkdir -p src/Api/Tarefas docs ai/memory
+    cat > src/Api/Tarefas/TarefasEndpoints.cs <<'EOF2'
+namespace Api.Tarefas;
+
+public static class TarefasEndpoints
+{
+    public sealed record TarefaResponse(int Id, string Titulo);
+
+    public static void MapTarefas(this WebApplication app)
+    {
+        var tarefas = new List<TarefaResponse> { new(1, "Primeira") };
+        app.MapGet("/tarefas", () => tarefas.OrderBy(t => t.Id).ToList());
+    }
+}
+EOF2
+    printf '# Contexto\n\nNenhuma pendência.\n' > ai/memory/CONTEXT.md
+    { printf '# AGENTS.md\n\nAPI de tarefas em .NET.\n\n'; eukosmia_section dotnet; } > AGENTS.md
+    git_commit
+    ;;
   uninitialized-dotnet)
     dotnet_code
     git_commit

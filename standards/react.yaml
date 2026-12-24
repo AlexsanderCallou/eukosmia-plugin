@@ -153,6 +153,9 @@ source:
     - Source imports within the same slice are permitted; imports between distinct slices on the same layer are forbidden, including type-only imports.
     - App and shared are unsliced; imports within those layers are allowed subject to responsibility and acyclicity.
     - Cross-slice imports must target a public entrypoint; shared categories expose narrow public entrypoints, not a global barrel.
+    - One entity slice per business entity. Transport types that reference each other in a cycle stay in the entity that owns the aggregate; other entities import them through that entity's public entrypoint. Do not merge unrelated entities into one slice to break a cycle.
+    - Feature slices are named after a user action (verb-noun, for example transferir-saldo), not after a screen. Screen composition belongs in pages; reusable composite blocks belong in widgets.
+    - Page slices map one-to-one to route areas.
     - No production imports from tests or test-only dependencies.
     - No circular imports, including type-only cycles under this initial policy.
     - Resolve aliases, reexports, static dynamic imports and type-only imports consistently with TypeScript and build configuration. Unresolved relevant edges cannot silently pass.

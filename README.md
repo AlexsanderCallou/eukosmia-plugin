@@ -65,6 +65,7 @@ estrutura.
 | `using-eukosmia` | Início de toda sessão: papel, configuração e qual skill usar |
 | `governance` | Dependências, versões, Git, arquitetura, segurança, conflitos e "pronto" |
 | `structure` | Criar, mover ou nomear pastas e arquivos; projeto novo; adotar projeto |
+| `conversion` | Converter (refatorar) um projeto existente para o padrão: uma aprovação no início, perguntas só nas exceções |
 | `quality` | Escrever ou revisar código de produção |
 | `testing` | Mudança de comportamento, correção de bug e testes (os 7 fundamentos) |
 | `documentation` | C4, ADRs, especificações, planos e tudo em `docs/` e `ai/` |

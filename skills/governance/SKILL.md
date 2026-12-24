@@ -51,6 +51,20 @@ perguntar"), the permission covers that action in that scope only. It does
 not extend to related actions (a commit permission is not a push
 permission) or to later tasks. State the scope you applied.
 
+When the user gives a broad grant ("faça o máximo sem mim"), restate in one
+message which actions the grant covers and which it excludes, then start.
+A broad grant never covers push, pull request, merge, deploy or a version
+change.
+
+## Approved conversion
+
+An approved conversion package (`conversion` skill) pre-approves the
+actions it lists, on its branch. The rows "Architectural change" and
+"Refactoring that is complex, branched, high-impact or out of scope" do not
+apply to a move whose destination the standard declares. Every other row
+applies. The exceptions of the `conversion` skill are the only reasons to
+stop.
+
 ## Diagnosis attempts
 
 Before you try to fix a defect, set an attempt limit proportional to the
@@ -81,6 +95,10 @@ Use these states exactly. Never present one as another:
 - **tested**: the relevant tests ran and passed in this session;
 - **delivered**: all completion criteria below are met.
 
+A suite counts as passed only with its runner's summary line and counts in
+this session. An exit code alone is not evidence. A log that ends before the
+summary means the suite did not run.
+
 Never invent an execution, a result or an approval. If a check did not run,
 say that it did not run and why.
 
@@ -88,6 +106,13 @@ A failure that existed before your change (for example the project does not
 build) is reported separately as pre-existing, with its evidence. Do not
 fix it outside the task's scope without approval, and do not present your
 change as tested while the failure blocks the tests.
+
+- A pre-existing failure that blocks production (build, image, deploy) or
+  is a security advisory goes to the top of your report, marked as blocking.
+- When a pre-existing check blocks verification, a verification-only bypass
+  on the command line is allowed (for example `-p:NuGetAudit=false`). Use
+  the same bypass on the baseline and on the changed tree. Never commit it.
+  Report it.
 
 ## Completion criteria
 

@@ -109,6 +109,9 @@ or when the user asks to adopt or organize a project.
 5. On approval, add only what is missing and safe (for example `AGENTS.md`
    with `## Eukosmia`, `docs/`, `ai/`). Move no code without separate
    approval.
+6. When the user asks to convert, standardize or refactor the project to
+   the standards, continue with the `conversion` skill. Its approved
+   package is the separate approval for moving code.
 
 New violations are never legitimized by the baseline.
 
@@ -131,6 +134,6 @@ them as Eukosmia rules. Do not invent layers or categories.
 | "A Helpers folder is harmless" | It needs a defined responsibility first. |
 | "I'll ask about features first and assume the profile" | Structure questions come first. Ask each one. |
 | "It is only one screen, a CDN page is enough" | A new app gets the create flow and its technology standard. |
-| "I will reorganize the folders while I am here" | No automatic migration. Propose it. |
+| "I will reorganize the folders while I am here" | No automatic migration. Propose it, or follow an approved conversion (`conversion`). |
 | "The project obviously uses .NET, I can skip the config" | Configuration comes from `## Eukosmia`. Offer adoption. |
 | "Go projects usually have internal/ and pkg/" | That is an ecosystem convention, not an Eukosmia rule. Say which is which. |

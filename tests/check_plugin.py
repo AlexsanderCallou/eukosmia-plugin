@@ -30,6 +30,7 @@ SKILL_IDS = (
     "react",
     "fullstack-dotnet-react",
     "bash",
+    "conversion",
 )
 
 MANIFESTS = (

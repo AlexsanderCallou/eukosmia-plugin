@@ -113,6 +113,17 @@ rules:
   endpoints or worker business execution code.
 - Transitive project references do not grant semantic permission to bypass layers. Concrete enforcement strategy
   is pending.
+- 'Data access in the initial stage: Api/Application services may use the Infrastructure DbContext as the unit of
+  work. Endpoints, controllers and filters must not use the DbContext or any data access type. A repository
+  interface that only re-exposes the DbContext sets (for example IQueryable properties for every entity) is
+  forbidden: it hides the same dependency. Ports for data access appear with the expanded stage.'
+- 'Use-case results are typed: Application services return response contracts, typed result types or typed
+  discriminated results. A result wrapper typed as object is forbidden. Endpoints translate results to HTTP and
+  do not resolve data access for the services they call.'
+- 'A one-shot console host (migrator, maintenance job) is a host project like Workers, named <Product>.<Name>.
+  Record it in the project overlay or in an ADR.'
+- 'Namespaces: the root namespace equals the project name; sub-namespaces follow the folder path. A move updates
+  the namespace in the same stage.'
 - A business rule has one owner. Reuse existing code before creating a new category or implementation.
 - Domain invariants belong in entities or value objects when natural; do not distribute the same rule across Rules,
   Policies, Specifications and Validators.

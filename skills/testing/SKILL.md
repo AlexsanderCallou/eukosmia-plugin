@@ -139,6 +139,9 @@ The `eukosmia` agent has a reviewer mode for this purpose.
   production layer. The technology standard defines the physical layout
   (for example the closed catalog of .NET test projects). Create test
   projects only when needed.
+- A test that discovers a set (files, types, routes) and asserts over it
+  must also assert that the set is not empty. A moved path then fails the
+  test instead of passing it in silence. Prove the guard with the old path.
 
 ## Red flags
 

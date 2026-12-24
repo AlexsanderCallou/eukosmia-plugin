@@ -15,7 +15,8 @@ governance:
   standard_change_requires_approval: Changing a standard, adding an exception or disabling a
     check requires user approval. Never change a standard to approve your own deviation.
   no_automatic_migration: Never migrate an existing project automatically. Inventory the
-    divergences and propose a baseline for approval.
+    divergences and propose a baseline for approval. A conversion to the standards runs only
+    under an approved conversion package (skill conversion).
 root:
   required_directories:
     src: Production source code.
@@ -28,7 +29,8 @@ root:
     README.md: Human entry point.
   optional_directories:
     scripts: Automation, maintenance and task execution scripts.
-    deploy: Deployment configuration and infrastructure provisioning.
+    deploy: Deployment configuration and infrastructure provisioning, one subfolder per
+      environment. The local development environment is deploy/local.
     tools: Auxiliary tools, generators and architecture validators.
   generated_directories:
     artifacts: Build and publish outputs. Do not version.
