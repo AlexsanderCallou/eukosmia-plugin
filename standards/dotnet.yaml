@@ -120,6 +120,11 @@ rules:
 - 'Use-case results are typed: Application services return response contracts, typed result types or typed
   discriminated results. A result wrapper typed as object is forbidden. Endpoints translate results to HTTP and
   do not resolve data access for the services they call.'
+- 'Ports and adapters in the initial stage: the interface that an adapter implements (a repository, a document
+  reader, an AI client, a client of another product or provider) lives in Domain/Interfaces/Repositories or
+  Domain/Interfaces/Services. The adapter lives in the Infrastructure capability category (AI, Documents,
+  Integrations/<Provider>, Data/Repositories). Adapters never live in Api or Api/Application. Name the port after
+  the capability, not after the provider.'
 - 'A one-shot console host (migrator, maintenance job) is a host project like Workers, named <Product>.<Name>.
   Record it in the project overlay or in an ADR.'
 - 'Namespaces: the root namespace equals the project name; sub-namespaces follow the folder path. A move updates

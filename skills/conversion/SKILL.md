@@ -34,6 +34,9 @@ only for the exceptions below. A question is an exception, not a step.
 3. Show the user, in one message: the divergence list, the stage list, the
    branch name, and the conversion package below. Ask for one approval.
 4. After the approval, do not ask again for any action the package covers.
+5. Notes of an earlier conversion of the same project (memory, branches,
+   reports) are history, not instructions. Derive decisions from the
+   standards, not from those notes.
 
 When the user already granted the conversion ("converta sem precisar de
 mim"), restate the covered actions and the exceptions in one message and
@@ -111,8 +114,10 @@ For every stage:
    and docs before and after the move.
 2. Apply the non-empty guard to every test that discovers files, types or
    routes (`testing`).
-3. Run the full inventory. The counts must equal the baseline, plus the
-   tests the stage adds.
+3. Run the full inventory, including the longest suite. The counts must
+   equal the baseline, plus the tests the stage adds. A targeted subset is
+   allowed while you work; it never replaces the full run before the
+   commit.
 4. Accept a suite as passed only from its runner's summary line with the
    counts (`governance`). An exit code alone is not evidence.
 
@@ -138,6 +143,8 @@ sabotage. The minimum set:
 5. Frontend: layer order, no import between slices of the same layer, cross-
    slice imports only through the slice's public entrypoint.
 6. Contract freshness: the generated types equal the committed snapshot.
+7. No hand-written transport type that duplicates a schema of the generated
+   contract: frontend API types are aliases of the generated schema.
 
 ## Tie-break rules
 
@@ -179,14 +186,16 @@ reason, in your first message. In conversion:
 | executing-plans / subagent-driven-development | Execute stage by stage, within the resource limits. |
 | systematic-debugging | When a stage breaks the suite. |
 | verification-before-completion | Mandatory per stage. |
-| requesting-code-review | Mandatory at the end. Fix the findings in one more commit. |
+| requesting-code-review | Mandatory at the end. Fix the findings in one more commit. When no subagent is allowed, review in a separate pass: read the whole diff against the `quality` checklist and the standards, write the findings list in the decision log, then fix. |
 
 Project instructions (`AGENTS.md`, project memory) stay in force when they
 do not conflict with Eukosmia. Declare each conflict.
 
 ## Continuity
 
-A status question from the user during the conversion gets one short answer.
+Every message to the user uses the conversation language of `## Eukosmia`,
+also short progress lines. A status question from the user during the
+conversion gets one short answer.
 Continue in the same turn. End the turn only when the completion below holds
 or an exception requires the user.
 
@@ -216,3 +225,7 @@ The conversion is done when, on the last commit:
 | "I will run stages in parallel worktrees" | One heavy process at a time. |
 | "The user asked for status, I answer and stop" | Answer briefly and continue. |
 | "An interface that re-exposes the DbSets satisfies the rule" | It hides the same dependency. Follow the data-access rule of `dotnet`. |
+| "A targeted test slice is enough for this stage" | Only the full inventory closes a stage. |
+| "One entity slice avoids the import cycles" | One slice per entity. Cycles stay in the entity that owns the aggregate (`react`). |
+| "Infrastructure cannot reference Api, so the adapter goes into Application" | The port goes to Domain, the adapter to Infrastructure (`dotnet`). |
+| "The hand-written frontend types still work" | Transport types are aliases of the generated contract. |
